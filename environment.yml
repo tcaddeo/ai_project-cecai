@@ -1,0 +1,9 @@
+name: ai-project
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pytest=8.0.2
+  - pytest-cov=4.1.0
+  - pip
+  - pip:

@@ -1,0 +1,57 @@
+name: Automated Tests
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    name: Run unit tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up cache for Conda packages # Speeds up environment setup by caching downloaded packages.
+        uses: actions/cache@v4
+        with:
+          path: ~/.conda/pkgs
+          key: ${{ runner.os }}-conda-${{ hashFiles('environment.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-conda-
+
+      - name: Cache Conda environment # Speeds up environment setup by caching the entire environment directory.
+        id: env-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.CONDA }}/envs/ai-project
+          key: ${{ runner.os }}-ai-project-env-${{ hashFiles('environment.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-ai-project-env-
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: false
+          python-version: 3.11
+          environment-file: environment.yml
+          activate-environment: ai-project
+          use-mamba: true
+
+      - name: Install project (editable mode)
+        shell: bash -l {0}
+        run: |
+          pip install -e .
+
+      - name: Run pytest with coverage
+        env:
+          CI: true       # <-- This tells the tests they are running in CI
+        shell: bash -l {0}
+        run: |
+          pytest tests/ \
+            --cov=src \
+            --cov-report=term-missing \
+            --disable-warnings \
+            --maxfail=1
