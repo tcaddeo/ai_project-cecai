@@ -22,6 +22,15 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-conda-
 
+      - name: Cache Conda environment # Speeds up environment setup by caching the entire environment directory.
+        id: env-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.CONDA }}/envs/ai-project
+          key: ${{ runner.os }}-ai-project-env-${{ hashFiles('environment.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-ai-project-env-
+
       - name: Set up Miniconda
         uses: conda-incubator/setup-miniconda@v3
         with:
@@ -30,14 +39,6 @@ jobs:
           environment-file: environment.yml
           activate-environment: ai-project
           use-mamba: true
-
-      - name: Cache pip site-packages # Speeds up pip install of project dependencies
-        uses: actions/cache@v4
-        with:
-          path: ${{ env.CONDA_PREFIX }}/lib/python3.11/site-packages
-          key: ${{ runner.os }}-site-packages-${{ hashFiles('pyproject.toml') }}
-          restore-keys: |
-            ${{ runner.os }}-site-packages-
 
       - name: Install project (editable mode)
         shell: bash -l {0}
