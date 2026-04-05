@@ -10,6 +10,7 @@ class City:
     name : str
     latitude: float
     longitude: float
+    index: int = 0
 
 class Map:
     """
