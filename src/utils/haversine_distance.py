@@ -1,18 +1,26 @@
 from math import radians, sin, cos, sqrt, atan2
 
-def haversine_distance(lat1, lon1, lat2, lon2):
+def haversine_distance(lat1:float, lon1:float, lat2:float, lon2:float):
     """
     Calculate the Haversine distance between two points on the Earth specified in decimal degrees.
 
-    Parameters:
-    lat1, lon1: Latitude and Longitude of point 1
-    lat2, lon2: Latitude and Longitude of point 2
-
-    Returns:
-    Distance in kilometers between the two points.
+    :param lat1: Latitude of first point
+    :type lat1: float
+    :param lon1: Longitude of first point
+    :type lon1: float
+    :param lat2: Latitude of second point
+    :type lat2: float
+    :param lon2: Longitude of second point
+    :type lon2: float
+    :return: Haversine distance between two points
+    :rtype: float
+    :raises: TypeError if lat1,lat2, lon1, lon2 are not of type float.
     """
 
     # Convert latitude and longitude from degrees to radians
+    if not isinstance(lat1, float) or not isinstance(lon1, float) or not isinstance(lat2, float) or not isinstance(lon2, float):
+        raise TypeError("Latitude and Longitude must be of type float.")
+
     lat1 = radians(lat1)
     lon1 = radians(lon1)
     lat2 = radians(lat2)
