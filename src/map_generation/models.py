@@ -10,8 +10,16 @@ class City:
     name : str
     latitude: float
     longitude: float
-    index: int = 0
+    index: int
 
+    def __eq__(self, other):
+        return isinstance(other, City) and self.index == other.index
+
+    def __hash__(self):
+        return hash(self.index)
+
+
+@dataclass
 class Map:
     """
     Class representing the map, containing cities and streets.

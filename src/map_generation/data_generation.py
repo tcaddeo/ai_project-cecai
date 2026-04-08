@@ -1,6 +1,6 @@
 from .models import Map, City
 from ..utils.haversine_distance import haversine_distance
-from ..utils.graph import generate_number_connection_per_node, is_close, is_connected
+from ..utils.graph import generate_node_degrees, is_close, is_connected
 from random import randint, uniform
 
 
@@ -66,8 +66,8 @@ def generate_streets(
     streets = {city: {} for city in map_data.cities}
 
     # Get target degrees for each city (fixes parameter incoherence)
-    degrees = generate_number_connection_per_node(len(map_data.cities), average_connection_per_city,
-                                                  maximum_deviation)
+    degrees = generate_node_degrees(len(map_data.cities), average_connection_per_city,
+                                    maximum_deviation)
 
     for city in streets:
         minimum_distance = starting_minimum_distance
@@ -76,12 +76,14 @@ def generate_streets(
         while len(streets[city]) < degrees[city.index]:
             other_city = map_data.cities[randint(0, len(map_data.cities) - 1)]
             if other_city != city and not is_connected(streets, city, other_city):
+                if len(streets[other_city]) >= degrees[other_city.index]:
+                    continue  # Skip, target city full
                 if is_close(streets, city, other_city, minimum_distance):  # If the cities are too close, skip to avoid creating a street that is too short
                     retries +=1
                     if minimum_distance <= minimum_distance_threshold:
-                        break
+                        break # If there is no match, break to avoid infinite loop (fixes infinite loop when cities are too close)
                     if retries>= maximum_number_of_retries:
-                        minimum_distance-=reducing_distance_step
+                        minimum_distance-=reducing_distance_step # Adapt the minimum distance if no valid cities are found
                         retries = 0
                     continue
 
@@ -90,6 +92,8 @@ def generate_streets(
 
     return streets
 
+def generate_map(cities:list[City], streets: dict[City, dict[City, float]]) -> Map:
+    return Map(cities=cities, streets=streets)
 
 def _connect_cities(streets: dict[City, dict[City, float]], city: City, target_city: City) -> None:
     """
