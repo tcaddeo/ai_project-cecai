@@ -52,7 +52,6 @@ class TestDataClasses:
         assert hash(self.city1) == hash(self.city1.index)
         assert hash(self.city2) == hash(self.city2.index)
 
-
 class TestLoadStreets:
     """Test suite for _load_streets method and its helper methods."""
 
