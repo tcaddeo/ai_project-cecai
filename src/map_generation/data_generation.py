@@ -2,7 +2,7 @@ from .models import Map, City
 from ..utils.haversine_distance import haversine_distance
 from ..utils.graph import generate_node_degrees, is_close, is_connected
 from random import randint, uniform
-
+from pathlib import Path
 
 def generate_cities(num_cities: int) -> list[City]:
     """
@@ -11,9 +11,12 @@ def generate_cities(num_cities: int) -> list[City]:
     :type num_cities: int
     :return: A list of City objects with random coordinates.
     :rtype: list[City]
+    :raises TypeError: If the number of cities is not an integer.
     :raises ValueError: If num_cities is less than 1, as at least one city must be generated.
     """
     cities = []
+    if not isinstance(num_cities, int):
+        raise TypeError("Number of cities must be an integer.")
     if num_cities < 1:
         raise ValueError("Number of cities must be at least 1.")
 
@@ -21,13 +24,20 @@ def generate_cities(num_cities: int) -> list[City]:
         name = f"City_{i+1}"
         latitude = uniform(-90, 90)
         longitude = uniform(-180, 180)
-        cities.append(City(name, latitude, longitude, i))
+        city = _create_city(name, latitude, longitude, i)
+        cities.append(city)
     return cities
 
-
+def _create_city(name:str, latitude:float, longitude:float, index:int) -> City:
+    """
+    Create a City object with random coordinates.
+    :return: A City object with random coordinates.
+    :rtype: City
+    """
+    return City(name, latitude, longitude, index)
 
 def generate_streets(
-        map_data: Map,
+        cities: list[City],
         average_connection_per_city: int,
         maximum_deviation:int = 2,
         starting_minimum_distance: int = 100,
@@ -57,16 +67,16 @@ def generate_streets(
     :raises ValueError: If the cities in the map data are not loaded, as cities must be loaded before generating streets.
     :raises ValueError: If there are less than 2 cities in the map data, as at least two cities are required to generate streets between them.
     """
-    if map_data.cities is None:
+    if cities is None:
         raise ValueError("Cities must be loaded before generating streets.")
-    if len(map_data.cities) < 2:
+    if len(cities) < 2:
         raise ValueError("At least two cities are required to generate streets.")
 
     # Pre-initialize all cities in streets dict (fixes KeyError)
-    streets = {city: {} for city in map_data.cities}
+    streets = {city: {} for city in cities}
 
     # Get target degrees for each city (fixes parameter incoherence)
-    degrees = generate_node_degrees(len(map_data.cities), average_connection_per_city,
+    degrees = generate_node_degrees(len(cities), average_connection_per_city,
                                     maximum_deviation)
 
     for city in streets:
@@ -74,7 +84,7 @@ def generate_streets(
         retries = 0
 
         while len(streets[city]) < degrees[city.index]:
-            other_city = map_data.cities[randint(0, len(map_data.cities) - 1)]
+            other_city = cities[randint(0, len(cities) - 1)]
             if other_city != city and not is_connected(streets, city, other_city):
                 if len(streets[other_city]) >= degrees[other_city.index]:
                     continue  # Skip, target city full
@@ -129,9 +139,47 @@ def _calculate_road_distance(
     :return: The calculated distance of the road between the two cities.
     :rtype: float
     """
+    valid_parameters = isinstance(city, City) and isinstance(target_city, City) and isinstance(minimum_percentage_increase, float) and isinstance(maximum_percentage_increase, float)
+    if not valid_parameters:
+        raise TypeError("Invalid parameters: city and target_city must be City objects, minimum_percentage_increase and maximum_percentage_increase must be floats.")
+
+    if minimum_percentage_increase <= 0 or maximum_percentage_increase<= 0:
+        raise ValueError("Values of minimum_percentage_increase and maximum_percentage_increase must be greater than zero.")
+
     straightline_distance = haversine_distance(city.latitude, city.longitude, target_city.latitude, target_city.longitude)
     random_percentage_increase = uniform(minimum_percentage_increase, maximum_percentage_increase)
     road_distance = straightline_distance * (1 + random_percentage_increase)
     return road_distance
 
+def save_cities_to_file(cities: list[City], file_path: Path) -> None:
+    """
+    Save the list of cities to a txt file.
+    :param cities: The list of City objects to save.
+    :type cities: list[City]
+    :param file_path: The path to the txt file where the cities will be saved.
+    :type file_path: Path
+    :return: None
+    """
+    pass
 
+def save_streets_to_file(streets:dict[City, dict[City, float]], file_path: Path) -> None:
+    """
+    Save the list of streets to a json file.
+    :param streets: The list of Streets objects to save.
+    :type streets: dict[City, dict[City, float]]
+    :param file_path: The path to the JSON file where the streets will be saved.
+    :type file_path: Path
+    :return: None
+    """
+    pass
+
+def save_map_to_file(map:Map, folder_path: Path) -> None:
+    """
+    Save the map to a txt and json file.
+    :param map: The map to save.
+    :type map: Map
+    :param file_path: The path to the folder where the map files will be saved.
+    :type file_path: Path
+    :return: None
+    """
+    pass
