@@ -13,7 +13,12 @@ class City:
     index: int
 
     def __eq__(self, other):
-        return isinstance(other, City) and self.index == other.index
+        return isinstance(other, City) and (
+            self.name == other.name
+            and self.latitude == other.latitude
+            and self.longitude == other.longitude
+            and self.index == other.index
+        )
 
     def __hash__(self):
         return hash(self.index)

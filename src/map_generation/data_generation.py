@@ -1,7 +1,8 @@
 from .models import Map, City
 from ..utils.haversine_distance import haversine_distance
-from ..utils.graph import generate_node_degrees, is_close, is_connected
-from random import randint, uniform
+from ..utils.graph import generate_node_degrees
+from random import uniform, gauss
+
 from pathlib import Path
 
 def generate_cities(num_cities: int) -> list[City]:
@@ -40,10 +41,6 @@ def generate_streets(
         cities: list[City],
         average_connection_per_city: int,
         maximum_deviation:int = 2,
-        starting_minimum_distance: int = 100,
-        minimum_distance_threshold: int = 10,
-        maximum_number_of_retries: int = 10,
-        reducing_distance_step: int = 10
 ) -> dict[City, dict[City, float]]:
     """
     Generate the streets of the map based on the cities and their coordinates.
@@ -54,14 +51,6 @@ def generate_streets(
     :type average_connection_per_city: int
     :param maximum_deviation: The maximum deviation from the average number of connections per city.
     :type maximum_deviation: int
-    :param starting_minimum_distance: The initial minimum distance threshold to avoid creating streets that are too short.
-    :type starting_minimum_distance: int
-    :param minimum_distance_threshold: The minimum allowed distance threshold before stopping the connection search.
-    :type minimum_distance_threshold: int
-    :param maximum_number_of_retries: The maximum number of retry attempts before reducing the minimum distance threshold.
-    :type maximum_number_of_retries: int
-    :param reducing_distance_step: The amount to reduce the minimum distance threshold on each adaptation step.
-    :type reducing_distance_step: int
     :return: A dictionary representing the streets of the map, where each key is a City object and its value is another dictionary mapping neighboring City objects to their distances.
     :rtype: dict[City, dict[City, float]]
     :raises ValueError: If the cities in the map data are not loaded, as cities must be loaded before generating streets.
@@ -79,30 +68,73 @@ def generate_streets(
     degrees = generate_node_degrees(len(cities), average_connection_per_city,
                                     maximum_deviation)
 
+    candidate_cities = {}
+
+    # Pre-compute valid candidates and sort them based on distance
+    for city in cities:
+        candidate_cities[city] = sorted(
+            [other_city for other_city in cities if other_city != city],
+            key=lambda other_city: haversine_distance(city.latitude, city.longitude, other_city.latitude, other_city.longitude)
+        )
+
+
     for city in streets:
-        minimum_distance = starting_minimum_distance
-        retries = 0
 
-        while len(streets[city]) < degrees[city.index]:
-            other_city = cities[randint(0, len(cities) - 1)]
-            if other_city != city and not is_connected(streets, city, other_city):
-                if len(streets[other_city]) >= degrees[other_city.index]:
-                    continue  # Skip, target city full
-                if is_close(streets, city, other_city, minimum_distance):  # If the cities are too close, skip to avoid creating a street that is too short
-                    retries +=1
-                    if minimum_distance <= minimum_distance_threshold:
-                        break # If there is no match, break to avoid infinite loop (fixes infinite loop when cities are too close)
-                    if retries>= maximum_number_of_retries:
-                        minimum_distance-=reducing_distance_step # Adapt the minimum distance if no valid cities are found
-                        retries = 0
-                    continue
+        while len(streets[city]) < degrees[city.index] and candidate_cities[city]:
 
-                _connect_cities(streets, city, other_city)
-                retries = 0
+            # Inside your generate_streets loop
+            mu = 1
+            sigma = 1.5  # Adjust this: lower = more local, higher = more "jumps"
+
+            idx = int(abs(gauss(mu, sigma)))
+
+            # 2. Safety clamp to ensure it's within current candidate list bounds
+            idx = min(idx, len(candidate_cities[city]) - 1)
+
+            # 3. Pull the candidate
+            other_city = candidate_cities[city][idx]
+
+            if len(streets[other_city]) >= degrees[other_city.index]:
+                candidate_cities[city].pop(idx) # Remove from valid candidates
+                continue  # Skip, target city full
+
+            _connect_cities(streets, city, other_city)
+            candidate_cities[city].pop(idx)  # Remove after successful connection
 
     return streets
 
 def generate_map(cities:list[City], streets: dict[City, dict[City, float]]) -> Map:
+    """
+    Generate a Map object from cities and streets.
+    :param cities: A list of City objects.
+    :type cities: list[City]
+    :param streets: A dictionary mapping City objects to dictionaries of neighboring cities and distances.
+    :type streets: dict[City, dict[City, float]]
+    :return: A Map object containing the cities and streets.
+    :rtype: Map
+    :raises TypeError: If cities is not a list of City objects, or streets is not a valid streets dictionary.
+    :raises ValueError: If cities is empty.
+    """
+    # Validate cities parameter
+    if not isinstance(cities, list):
+        raise TypeError("Cities must be a list of City objects.")
+    if len(cities) == 0:
+        raise ValueError("Cities list cannot be empty.")
+    if not all(isinstance(city, City) for city in cities):
+        raise TypeError("All elements in cities must be City objects.")
+
+    # Validate streets parameter
+    if not isinstance(streets, dict):
+        raise TypeError("Streets must be a dictionary with City keys and dict values.")
+    if not all(isinstance(city, City) for city in streets.keys()):
+        raise TypeError("All keys in streets must be City objects.")
+    if not all(isinstance(neighbors, dict) for neighbors in streets.values()):
+        raise TypeError("All values in streets must be dictionaries.")
+    if not all(isinstance(neighbor, City) and isinstance(distance, (int, float))
+               for neighbors in streets.values()
+               for neighbor, distance in neighbors.items()):
+        raise TypeError("Streets values must map City objects to numeric distances.")
+
     return Map(cities=cities, streets=streets)
 
 def _connect_cities(streets: dict[City, dict[City, float]], city: City, target_city: City) -> None:
@@ -116,6 +148,9 @@ def _connect_cities(streets: dict[City, dict[City, float]], city: City, target_c
     :type target_city: City
     :return: None
     """
+    if city not in streets or target_city not in streets:
+        raise KeyError("Both cities must be present in the streets dictionary before connecting them.")
+
     distance = _calculate_road_distance(city, target_city)
     streets[city][target_city] = distance
     streets[target_city][city] = distance  # Ensure the distance is the same in both directions

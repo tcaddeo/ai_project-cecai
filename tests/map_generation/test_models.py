@@ -37,10 +37,10 @@ class TestDataClasses:
 
     def test_city_equality(self):
         """
-        Test that two cities having same index are considered equal.
+        Test that two cities having same fields are considered equal.
         """
         city1 = City(name="Test City", latitude=0.0, longitude=0.0, index = 1)
-        city2 = City(name="Test City_2", latitude=2.0, longitude=2.0, index = 1)
+        city2 = City(name="Test City", latitude=0.0, longitude=0.0, index = 1)
         assert city1 == city2
 
     def test_city_hashing(self):

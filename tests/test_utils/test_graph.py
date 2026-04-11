@@ -4,6 +4,8 @@ import numpy as np
 
 from src.utils.graph import generate_node_degrees, is_connected, is_close
 from src.map_generation.models import City
+from src.utils.haversine_distance import haversine_distance
+
 
 class TestGraphUtils:
     """
@@ -11,8 +13,8 @@ class TestGraphUtils:
     """
     def setup_method(self):
         self.city_a = City(name="A", latitude=0, longitude=0, index=0)
-        self.city_b = City(name="B", latitude=0, longitude=0, index=1)
-        self.city_c = City(name="C", latitude=0, longitude=0, index=2)
+        self.city_b = City(name="B", latitude=15, longitude=20, index=1)
+        self.city_c = City(name="C", latitude=30, longitude=40, index=2)
         self.streets = {self.city_a: {self.city_b: 10}, self.city_b: {self.city_a: 10}}
 
     def teardown_method(self):
@@ -113,9 +115,9 @@ class TestGraphUtils:
         """
         with pytest.raises(ValueError, match="Minimum distance must be a positive number."):
             is_close(self.streets, self.city_a, self.city_b, -20)
-
-        with pytest.raises(ValueError, match="The two cities are not connected."):
-            is_close(self.streets, self.city_a, self.city_c, 20)
-
-        assert is_close(self.streets, self.city_a, self.city_b, 15) == True, "The distance between city A and city B is greater than the minimum distance threshold."
-        assert is_close(self.streets, self.city_a, self.city_b, 5) == False, "The distance between city A and city B is less than the minimum distance threshold."
+        print(self.city_a.longitude, self.city_a.latitude)
+        print(self.city_b.longitude, self.city_b.latitude)
+        distance = haversine_distance(self.city_a.longitude, self.city_a.latitude, self.city_b.longitude, self.city_b.latitude)
+        print(distance)
+        assert is_close(self.streets, self.city_a, self.city_b, distance+1) == True, "The distance between city A and city B is greater than the minimum distance threshold."
+        assert is_close(self.streets, self.city_a, self.city_b, distance-1) == False, "The distance between city A and city B is less than the minimum distance threshold."

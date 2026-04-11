@@ -1,4 +1,6 @@
 import numpy as np
+
+from .haversine_distance import haversine_distance
 from ..map_generation.models import City
 
 def generate_node_degrees(number_of_nodes: int, target_avg: int, allowed_deviation: int) -> np.ndarray:
@@ -73,7 +75,7 @@ def is_connected(streets:dict[City, dict[City, float]], a:City, b:City) -> bool:
     return b in streets[a]
 
 
-def is_close(streets:dict[City, dict[City, float]], a:City, b:City, min_distance:float) -> bool:
+def is_close(streets:dict[City, dict[City, float]], a:City, b:City, minimum_straightline_distance:float) -> bool:
     """
     Check if the distance between two cities is below a specified minimum distance.
     :param streets: A dictionary representing the streets of the map, where each key is a City object and its value is another dictionary mapping neighboring City objects to their distances.
@@ -82,14 +84,12 @@ def is_close(streets:dict[City, dict[City, float]], a:City, b:City, min_distance
     :type a: City
     :param b: The second city to check for distance.
     :type b: City
-    :param min_distance: The minimum allowed distance between the two cities.
-    :type min_distance: float
+    :param minimum_straightline_distance: The minimum allowed distance between the two cities.
+    :type minimum_straightline_distance: float
     :return: True if the distance between the two cities exceeds the specified minimum distance, False otherwise.
     :rtype: bool
     :raises ValueError: If the distance is not a positive number.
     """
-    if min_distance <= 0:
+    if minimum_straightline_distance <= 0:
         raise ValueError("Minimum distance must be a positive number.")
-    if not is_connected(streets, a, b):
-        raise ValueError("The two cities are not connected.")
-    return streets[a][b] < min_distance
+    return haversine_distance(a.latitude, a.longitude, b.latitude, b.longitude) < minimum_straightline_distance
