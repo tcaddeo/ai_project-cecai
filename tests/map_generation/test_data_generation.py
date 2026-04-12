@@ -2,9 +2,9 @@ import pytest
 from src.map_generation.models import City, Map
 from src.map_generation.data_generation import _create_city, generate_cities, generate_streets, generate_map
 from src.map_generation.data_generation import _connect_cities, _calculate_road_distance
-from random import uniform
-
+from src.map_generation.data_generation import save_map_to_file, save_cities_to_file, save_streets_to_file
 from src.utils.haversine_distance import haversine_distance
+from random import uniform
 
 
 class TestCitiesGeneration:
@@ -279,7 +279,6 @@ class TestMapGeneration:
             generate_map([self.cities[0], self.cities[1]], invalid_streets_distance)
 
 class TestMapFileSaving:
-    #TODO Refactor
     """
     Class to test file saving functions for maps, cities, and streets.
     """
@@ -316,8 +315,6 @@ class TestMapFileSaving:
         """
         Test save_cities_to_file function to ensure cities are correctly saved to a file.
         """
-        from src.map_generation.data_generation import save_cities_to_file
-
         file_path = self.temp_dir / "cities.txt"
         save_cities_to_file(self.cities, file_path)
 
@@ -328,13 +325,14 @@ class TestMapFileSaving:
         with open(file_path, 'r') as f:
             content = f.read()
             assert len(content) > 0
+        expected_content = (f"{self.city_a.name},{self.city_a.latitude},{self.city_a.longitude}\n"
+                            f"{self.city_b.name},{self.city_b.latitude},{self.city_b.longitude}\n")
+        assert content == expected_content
 
     def test_save_streets_to_file(self):
         """
         Test save_streets_to_file function to ensure streets are correctly saved to a file.
         """
-        from src.map_generation.data_generation import save_streets_to_file
-
         file_path = self.temp_dir / "streets.json"
         save_streets_to_file(self.streets, file_path)
 
@@ -350,7 +348,6 @@ class TestMapFileSaving:
         """
         Test save_map_to_file function to ensure the map is correctly saved to files.
         """
-        from src.map_generation.data_generation import save_map_to_file
 
         save_map_to_file(self.map_data, self.temp_dir)
 

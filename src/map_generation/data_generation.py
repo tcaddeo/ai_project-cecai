@@ -1,8 +1,8 @@
 from .models import Map, City
 from ..utils.haversine_distance import haversine_distance
 from ..utils.graph import generate_node_degrees
+from ..utils.type_checks import validate_cities_list, validate_street_data, validate_file_path, validate_numeric_parameters
 from random import uniform, gauss
-
 from pathlib import Path
 
 def generate_cities(num_cities: int) -> list[City]:
@@ -115,25 +115,8 @@ def generate_map(cities:list[City], streets: dict[City, dict[City, float]]) -> M
     :raises TypeError: If cities is not a list of City objects, or streets is not a valid streets dictionary.
     :raises ValueError: If cities is empty.
     """
-    # Validate cities parameter
-    if not isinstance(cities, list):
-        raise TypeError("Cities must be a list of City objects.")
-    if len(cities) == 0:
-        raise ValueError("Cities list cannot be empty.")
-    if not all(isinstance(city, City) for city in cities):
-        raise TypeError("All elements in cities must be City objects.")
-
-    # Validate streets parameter
-    if not isinstance(streets, dict):
-        raise TypeError("Streets must be a dictionary with City keys and dict values.")
-    if not all(isinstance(city, City) for city in streets.keys()):
-        raise TypeError("All keys in streets must be City objects.")
-    if not all(isinstance(neighbors, dict) for neighbors in streets.values()):
-        raise TypeError("All values in streets must be dictionaries.")
-    if not all(isinstance(neighbor, City) and isinstance(distance, (int, float))
-               for neighbors in streets.values()
-               for neighbor, distance in neighbors.items()):
-        raise TypeError("Streets values must map City objects to numeric distances.")
+    validate_cities_list(cities)
+    validate_street_data(streets)
 
     return Map(cities=cities, streets=streets)
 
@@ -174,12 +157,15 @@ def _calculate_road_distance(
     :return: The calculated distance of the road between the two cities.
     :rtype: float
     """
-    valid_parameters = isinstance(city, City) and isinstance(target_city, City) and isinstance(minimum_percentage_increase, float) and isinstance(maximum_percentage_increase, float)
-    if not valid_parameters:
-        raise TypeError("Invalid parameters: city and target_city must be City objects, minimum_percentage_increase and maximum_percentage_increase must be floats.")
+    # Validate parameter types
+    if not isinstance(city, City) or not isinstance(target_city, City):
+        raise TypeError("city and target_city must be City objects.")
 
-    if minimum_percentage_increase <= 0 or maximum_percentage_increase<= 0:
-        raise ValueError("Values of minimum_percentage_increase and maximum_percentage_increase must be greater than zero.")
+    # Validate numeric parameters
+    validate_numeric_parameters({
+        "minimum_percentage_increase": minimum_percentage_increase,
+        "maximum_percentage_increase": maximum_percentage_increase
+    })
 
     straightline_distance = haversine_distance(city.latitude, city.longitude, target_city.latitude, target_city.longitude)
     random_percentage_increase = uniform(minimum_percentage_increase, maximum_percentage_increase)
@@ -194,8 +180,16 @@ def save_cities_to_file(cities: list[City], file_path: Path) -> None:
     :param file_path: The path to the txt file where the cities will be saved.
     :type file_path: Path
     :return: None
+    :raises TypeError: If cities is not a list or if any element is not a City object.
+    :raises TypeError: If file_path is not a Path object.
+    :raises ValueError: If cities list is empty.
     """
-    pass
+    validate_cities_list(cities)
+    validate_file_path(file_path)
+
+    with open(file_path, "w") as file:
+        for city in cities:
+            file.write(f"{city.name},{city.latitude},{city.longitude}\n")
 
 def save_streets_to_file(streets:dict[City, dict[City, float]], file_path: Path) -> None:
     """
@@ -205,8 +199,22 @@ def save_streets_to_file(streets:dict[City, dict[City, float]], file_path: Path)
     :param file_path: The path to the JSON file where the streets will be saved.
     :type file_path: Path
     :return: None
+    :raises TypeError: If streets is not a dictionary or if any key is not a City object or if any value is not a dictionary.
+    :raises TypeError: If file_path is not a Path object.
+    :raises ValueError: If any distance value is not a positive number.
+
     """
-    pass
+    import json
+    validate_street_data(streets)
+    validate_file_path(file_path)
+
+    streets_data = {}
+    for city, neighbors in streets.items():
+        streets_data[str(city.index)] = {str(neighbor.index): distance for neighbor, distance in neighbors.items()}
+    
+    with open(file_path, "w") as file:
+        json.dump(streets_data, file, indent=2)
+
 
 def save_map_to_file(map:Map, folder_path: Path) -> None:
     """
@@ -216,5 +224,19 @@ def save_map_to_file(map:Map, folder_path: Path) -> None:
     :param file_path: The path to the folder where the map files will be saved.
     :type file_path: Path
     :return: None
+    :raises TypeError: If map is not a valid Map object.
+    :raises TypeError: If streets is not a dictionary or if any key is not a City object or if any value is not a dictionary.
+    :raises TypeError: If file_path is not a Path object.
+    :raises TypeError: If cities is not a list or if any element is not a City object.
+    :raises ValueError: If any distance value is not a positive number.
+    :raises ValueError: If cities list is empty.
     """
-    pass
+    validate_cities_list(map.cities)
+    validate_street_data(map.streets)
+    validate_file_path(folder_path)
+
+    cities_path = Path(folder_path) / "cities.txt"
+    streets_path = Path(folder_path) / "streets.json"
+
+    save_cities_to_file(map.cities, cities_path)
+    save_streets_to_file(map.streets, streets_path)
