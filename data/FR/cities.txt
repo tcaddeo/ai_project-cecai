@@ -1,0 +1,1000 @@
+Paris,48.85341,2.3488
+Marseille,43.29695,5.38107
+Lyon,45.74906,4.84789
+Toulouse,43.60426,1.44367
+Nice,43.70313,7.26608
+Nantes,47.21725,-1.55336
+Marne La Vallée,48.83584,2.64241
+Strasbourg,48.58392,7.74553
+Bordeaux,44.84124,-0.58046
+Montpellier,43.61093,3.87635
+Lille,50.63391,3.05512
+Rennes,48.11109,-1.67431
+Reims,49.26526,4.02853
+Le Havre,49.49346,0.10785
+Cergy-Pontoise,49.03894,2.07805
+Paris 13e Arrondissement,48.8262,2.35986
+Saint-Etienne,45.43389,4.39
+Toulon,43.12442,5.92836
+Angers,47.47156,-0.55202
+Dijon,47.31344,5.01391
+Grenoble,45.17869,5.71479
+Nîmes,43.83665,4.35788
+Clermont-Ferrand,45.77969,3.08682
+Aix-en-Provence,43.5283,5.44973
+Saint-Quentin-en-Yvelines,48.77186,2.01891
+Brest,48.39029,-4.48628
+Le Mans,48.0021,0.20251
+Paris 11e Arrondissement,48.85834,2.37952
+Amiens,49.9,2.3
+Tours,47.39484,0.70398
+Limoges,45.83362,1.24759
+Paris 12e Arrondissement,48.83523,2.43505
+Villeurbanne,45.76601,4.8795
+Besançon,47.24878,6.01815
+Metz,49.11911,6.17269
+Orléans,47.90248,1.90407
+Rouen,49.44313,1.09932
+Mulhouse,47.75205,7.32866
+Montreuil,48.86415,2.44322
+Perpignan,42.69764,2.89541
+Caen,49.18585,-0.35912
+Boulogne-Billancourt,48.83545,2.24128
+Nancy,48.68439,6.18496
+Lyon 03,45.76124,4.85184
+Argenteuil,48.94788,2.24744
+Roubaix,50.69421,3.17456
+Tourcoing,50.72391,3.16117
+Saint-Denis,48.93564,2.35387
+Avignon,43.94834,4.80892
+Marseille 13,43.31856,5.40836
+Asnières-sur-Seine,48.91667,2.28333
+Nanterre,48.89198,2.20675
+Lyon 08,45.73626,4.86866
+Poitiers,46.58261,0.34348
+Versailles,48.80359,2.13424
+Courbevoie,48.89672,2.25666
+Créteil,48.79266,2.46569
+Paris 10e Arrondissement,48.87668,2.35904
+Pau,43.31117,-0.35583
+Lyon 07,45.74525,4.84197
+Colombes,48.91882,2.25404
+Vitry-sur-Seine,48.78716,2.40332
+Aulnay-sous-Bois,48.93814,2.49402
+Marseille 08,43.27083,5.3821
+Marseille 15,43.37224,5.35386
+Marseille 09,43.25433,5.4057
+La Rochelle,46.16308,-1.15222
+Champigny-sur-Marne,48.81642,2.49366
+Rueil-Malmaison,48.8765,2.18967
+Antibes,43.58127,7.12487
+Gare,48.83337,2.37513
+Saint-Maur-des-Fossés,48.79395,2.49323
+Cannes,43.55135,7.01275
+Calais,50.95194,1.85635
+Béziers,43.34122,3.21402
+Dunkirk,51.0344,2.37681
+Aubervilliers,48.91667,2.38333
+Mérignac,44.84247,-0.64512
+Bourges,47.08333,2.4
+Saint-Nazaire,47.27506,-2.2179
+Colmar,48.08078,7.35584
+Maison Blanche,48.82586,2.3508
+Valence,44.9256,4.90956
+Quimper,47.99597,-4.09795
+Drancy,48.92578,2.44533
+Noisy-le-Grand,48.84979,2.56266
+Villeneuve-d'Ascq,50.61669,3.16664
+La Seyne-sur-Mer,43.10322,5.87816
+Levallois-Perret,48.89389,2.28864
+Marseille 14,43.34447,5.38004
+Picpus,48.84258,2.40014
+Chambéry,45.56628,5.92079
+Issy-les-Moulineaux,48.82104,2.27718
+Neuilly-sur-Seine,48.8846,2.26965
+Troyes,48.30073,4.08524
+Antony,48.75329,2.29668
+La Roche-sur-Yon,46.66974,-1.42757
+Marseille 12,43.29614,5.43617
+Lorient,47.74817,-3.37177
+Sarcelles,48.99739,2.37821
+Pessac,44.80565,-0.6324
+Ivry-sur-Seine,48.81568,2.38487
+Évreux,49.02414,1.15082
+Vénissieux,45.69706,4.88593
+Cergy,49.03645,2.07613
+Clichy,48.90018,2.30952
+Marseille 11,43.2907,5.4384
+Saint-Quentin,49.84889,3.28757
+Niort,46.32313,-0.45877
+Belfort,47.64218,6.85385
+Ajaccio,41.91886,8.73812
+Vannes,47.65688,-2.76205
+Sartrouville,48.9482,2.19169
+Maisons-Alfort,48.81171,2.43945
+Meaux,48.96014,2.87885
+Blois,47.59432,1.32912
+Brive-la-Gaillarde,45.1589,1.53326
+Arles,43.67681,4.63031
+Beauvais,49.43333,2.08333
+Châteauroux,46.81248,1.69362
+Cholet,47.05893,-0.87974
+Fréjus,43.43325,6.73555
+Pantin,48.89437,2.40935
+Lyon 06,45.76788,4.85064
+Saint-Brieuc,48.51513,-2.76838
+Montauban,44.01759,1.3542
+Charleville-Mézières,49.7685,4.72487
+Albi,43.9298,2.148
+Tarbes,43.23407,0.07139
+Fontenay-sous-Bois,48.85442,2.48268
+Lyon 09,45.77255,4.80326
+Évry,48.6328,2.44049
+Clamart,48.80299,2.26692
+Marseille 10,43.27889,5.41523
+Châlons-en-Champagne,48.95393,4.36724
+Narbonne,43.18396,3.00141
+St-Malo,48.64738,-2.00877
+Laval,48.07247,-0.77019
+Hyères,43.12038,6.12857
+Lyon 05,45.76106,4.82677
+Carcassonne,43.21649,2.34863
+Angoulême,45.64997,0.15345
+Annecy,45.90878,6.12565
+Bondy,48.9018,2.48931
+Le Blanc-Mesnil,48.93872,2.46138
+Villejuif,48.7939,2.35992
+Grasse,43.65783,6.92537
+Sevran,48.94472,2.52746
+Castres,43.60527,2.24088
+Chalon-sur-Saône,46.78112,4.85372
+Marseille 04,43.30213,5.40141
+Arras,50.29301,2.78186
+Boulogne-sur-Mer,50.72485,1.61373
+Chelles,48.88109,2.59295
+Cagnes-sur-Mer,43.66352,7.1479
+Saint-Herblain,47.21154,-1.651
+Douai,50.37069,3.07922
+Épinay-sur-Seine,48.9535,2.31514
+Vincennes,48.8486,2.43769
+Roquette,48.858,2.38147
+Martigues,43.40735,5.05526
+Marseille 03,43.30257,5.37583
+Bourg-en-Bresse,46.20574,5.2258
+Bobigny,48.90982,2.45012
+Montluçon,46.34015,2.60254
+Aubagne,43.29276,5.57067
+Valenciennes,50.35909,3.52506
+Suresnes,48.87143,2.22929
+Meudon,48.81381,2.235
+Marseille 05,43.29551,5.40055
+Bayonne,43.49316,-1.473
+Istres,43.51345,4.98747
+Thionville,49.35994,6.16044
+Mantes-la-Jolie,48.99048,1.7167
+Compiègne,49.41794,2.82606
+Nevers,46.98956,3.159
+Chartres,48.44685,1.48925
+Marseille 06,43.28764,5.37918
+Le Cannet,43.57662,7.01912
+Wattrelos,50.70118,3.21812
+Caluire-et-Cuire,45.79462,4.8464
+Gap,44.55858,6.07868
+Talence,44.80849,-0.58915
+Alès,44.12489,4.08082
+Gennevilliers,48.93333,2.3
+Saint-Priest,45.69651,4.94385
+Rosny-sous-Bois,48.87017,2.4991
+Auxerre,47.7996,3.57033
+Salon-de-Provence,43.64229,5.09478
+Saint-Germain-en-Laye,48.89643,2.0904
+Bastia,42.70219,9.45123
+Marseille 01,43.29814,5.38407
+Sète,43.4028,3.69278
+Anglet,43.48921,-1.51921
+Puteaux,48.88341,2.23894
+Corbeil-Essonnes,48.60603,2.48757
+Garges-lès-Gonesse,48.96791,2.39781
+Roanne,46.03624,4.06802
+Savigny-sur-Orge,48.67677,2.34835
+Livry-Gargan,48.9193,2.54305
+Épinal,48.18324,6.45304
+Saint-Ouen,48.90654,2.33339
+Rezé,47.19058,-1.56885
+Montigny-le-Bretonneux,48.76636,2.03405
+Noisy-le-Sec,48.89148,2.46451
+Melun,48.5457,2.65356
+Bagneux,48.79565,2.30796
+Massy,48.72692,2.28301
+Haguenau,48.81557,7.79051
+Montrouge,48.8162,2.31393
+Marcq-en-Barœul,50.66667,3.08333
+Vitrolles,43.46,5.24861
+Draguignan,43.53692,6.46458
+Lens,50.43302,2.82791
+Gagny,48.88333,2.53333
+Saint-Chamond,45.4759,4.51294
+Bron,45.73865,4.91303
+Vaulx-en-Velin,45.78693,4.9251
+Joué-lès-Tours,47.34907,0.66513
+Alfortville,48.80575,2.4204
+La Courneuve,48.92805,2.39627
+Châtellerault,46.81705,0.54518
+Villepinte,48.96203,2.53253
+Cambrai,50.17596,3.23472
+Poissy,48.92902,2.04952
+Conflans-Sainte-Honorine,49.00158,2.09694
+Sainte-Marguerite,48.85232,2.38932
+Bel-Air,48.84169,2.40489
+Mont-de-Marsan,43.89022,-0.49713
+Plaisir,48.82319,1.9541
+Lyon 04,45.77507,4.82712
+Marseille 07,43.28289,5.36021
+Marignane,43.41727,5.21462
+Dieppe,49.9216,1.07772
+Montélimar,44.55468,4.75469
+Tremblay-en-France,48.94956,2.5684
+Choisy-le-Roi,48.76846,2.41874
+Saint-Martin-d'Hères,45.1787,5.76281
+Mâcon,46.31407,4.82823
+Romans-sur-Isère,45.0496,5.06602
+Saint-Raphaël,43.42332,6.7735
+Pontault-Combault,48.79813,2.60676
+Six-Fours-les-Plages,43.09174,5.82465
+Périgueux,45.18691,0.71439
+Aurillac,44.92539,2.43983
+Neuilly-sur-Marne,48.85373,2.54903
+Liévin,50.4198,2.78068
+Agen,44.20199,0.62055
+Franconville,48.98333,2.23333
+Sainte-Geneviève-des-Bois,48.64682,2.31965
+Maubeuge,50.27875,3.97267
+Bagnolet,48.86667,2.41667
+Saumur,47.25931,-0.07808
+Biarritz,43.48055,-1.55684
+La Ciotat,43.17476,5.60449
+Échirolles,45.14603,5.71441
+Villefranche-sur-Saône,45.98967,4.71961
+Châtenay-Malabry,48.76507,2.26655
+Stains,48.95,2.38333
+Châtillon,48.8024,2.29346
+Vienne,45.52569,4.87484
+Schiltigheim,48.60749,7.74931
+Les Mureaux,48.99173,1.90972
+Le Perreux-sur-Marne,48.85,2.5
+Guyancourt,48.77334,2.07393
+Palaiseau,48.71828,2.2498
+Saint-Dizier,48.63773,4.94892
+Creil,49.25672,2.48477
+Vandœuvre-lès-Nancy,48.66115,6.17114
+Thonon-les-Bains,46.37049,6.47985
+Béthune,50.52965,2.64003
+Colomiers,43.61058,1.33467
+Lyon 02,45.75423,4.83089
+Folie Méricourt,48.86625,2.37142
+Nogent-sur-Marne,48.83669,2.48255
+Athis-Mons,48.70522,2.39147
+Viry-Châtillon,48.67211,2.39318
+Houilles,48.92161,2.19263
+Soissons,49.38167,3.32361
+Dreux,48.73649,1.36566
+Charenton-le-Pont,48.82209,2.41217
+Villeneuve-Saint-Georges,48.73219,2.44925
+Élancourt,48.78421,1.9552
+Saint-Ambroise,48.86174,2.37538
+Alençon,48.43476,0.09311
+Sotteville-lès-Rouen,49.40972,1.09005
+Orange,44.13806,4.81025
+Villenave-d'Ornon,44.77935,-0.56707
+Pontoise,49.05,2.1
+Villiers-sur-Marne,48.831,2.54844
+Chatou,48.8898,2.15863
+Goussainville,49.01367,2.46595
+Lomme,50.64358,2.98715
+Vierzon,47.22186,2.0684
+Saint-Médard-en-Jalles,44.8955,-0.71779
+Thiais,48.76496,2.3961
+Carpentras,44.05507,5.04813
+L'Haÿ-les-Roses,48.77935,2.33729
+Menton,43.77649,7.50435
+Lyon 01,45.76758,4.8345
+Saint-Laurent-du-Var,43.67323,7.19
+Saintes,45.74742,-0.63489
+Rochefort,45.94304,-0.96774
+Malakoff,48.81999,2.29998
+Draveil,48.68466,2.41418
+Saint-Leu,46.7306,4.50083
+Saint-Sébastien-sur-Loire,47.20768,-1.50332
+Le Chesnay,48.8222,2.12213
+Tournefeuille,43.58872,1.31922
+Clichy-sous-Bois,48.9102,2.55323
+Chaumont,48.11121,5.14134
+Saint-Étienne-du-Rouvray,49.37794,1.10467
+Meyzieu,45.76637,5.00277
+Yerres,48.71785,2.49338
+Montbéliard,47.50957,6.79823
+Saint-Cloud,48.84598,2.20289
+Sens,48.19738,3.28328
+Laon,49.5631,3.62714
+Lambersart,50.65,3.03333
+Trappes,48.77413,2.01781
+Rodez,44.35258,2.57338
+Bergerac,44.85157,0.48171
+Annemasse,46.19439,6.23775
+La Garde,43.12468,6.01033
+Ermont,48.99004,2.25804
+Rillieux-la-Pape,45.81667,4.9
+Villemomble,48.88333,2.5
+Pierrefitte-sur-Seine,48.96691,2.36104
+Le Kremlin-Bicêtre,48.81471,2.36073
+Champs-sur-Marne,48.85,2.6
+Aix-les-Bains,45.69173,5.90863
+Bezons,48.92426,2.2128
+Vallauris,43.57803,7.05451
+Taverny,49.02542,2.21691
+Illkirch-Graffenstaden,48.52894,7.71523
+La Teste-de-Buch,44.63278,-1.14513
+Épernay,49.04,3.95922
+Villiers-le-Bel,49.00875,2.39819
+Vichy,46.12709,3.42577
+Hôpital Saint-Louis,48.8772,2.36689
+Sannois,48.96667,2.25
+Gonesse,48.98693,2.44892
+Vigneux-sur-Seine,48.70291,2.41357
+Cavaillon,43.83125,5.03586
+Rambouillet,48.64374,1.82992
+Cherbourg,49.63984,-1.61636
+Armentières,50.68568,2.88214
+Lunel,43.67778,4.13611
+Cachan,48.79632,2.33661
+Le Grand-Quevilly,49.40076,1.04582
+Abbeville,50.10521,1.83547
+La Garenne-Colombes,48.90472,2.2469
+Montigny-lès-Metz,49.0956,6.15271
+Quinze-Vingts,48.84656,2.37439
+Vanves,48.82345,2.29025
+Vernon,49.09292,1.46332
+Savigny-le-Temple,48.57409,2.58287
+Dole,47.09225,5.48966
+Villeneuve-sur-Lot,44.40854,0.70415
+Les Ulis,48.68167,2.16944
+Marseille 02,43.29664,5.37034
+Oyonnax,46.25917,5.65727
+Oullins,45.71404,4.80755
+Le Creusot,46.80714,4.41632
+Hénin-Beaumont,50.41359,2.96485
+Orvault,47.27117,-1.62361
+Coudekerque-Branche,51.02288,2.39359
+Herblay-sur-Seine,48.98994,2.1699
+Ris-Orangis,48.6511,2.41406
+Sucy-en-Brie,48.76872,2.53474
+Grigny,48.65412,2.39343
+Fresnes,48.75568,2.32241
+Romainville,48.8854,2.43482
+Fontenay-aux-Roses,48.79325,2.29275
+Décines-Charpieu,45.76873,4.95883
+Saint-Dié,48.28429,6.94921
+Fontaine,45.19275,5.68821
+Auch,43.64561,0.58856
+Bruay-la-Buissière,50.48333,2.55
+Lisieux,49.1466,0.22925
+Sarreguemines,49.10995,7.06747
+Torcy,48.85064,2.65078
+Gradignan,44.77362,-0.61395
+Lanester,47.76316,-3.3393
+Brétigny-sur-Orge,48.61135,2.30593
+Muret,43.45998,1.32541
+Bois-Colombes,48.91936,2.27485
+Blagnac,43.63675,1.38971
+Hérouville-Saint-Clair,49.21088,-0.30653
+Libourne,44.91449,-0.24186
+Le Bouscat,44.86488,-0.59864
+Miramas,43.58508,5.00268
+Beaune,47.02413,4.83887
+Brunoy,48.6942,2.49223
+Eaubonne,48.99712,2.28249
+Villeparisis,48.94208,2.61463
+Montfermeil,48.8982,2.57913
+Sèvres,48.82292,2.21757
+Fougères,48.35157,-1.19961
+Saint-Pol-sur-Mer,51.03116,2.33983
+La Madeleine,50.64603,3.07585
+Gif-sur-Yvette,48.68333,2.13333
+Bègles,44.80759,-0.55144
+Cahors,44.4491,1.43663
+Millau,44.09973,3.07848
+Hazebrouck,50.72374,2.53729
+Grande-Synthe,51.0154,2.29975
+La Valette-du-Var,43.13763,5.98317
+Moulins,46.56459,3.33243
+Mont-Saint-Aignan,49.46307,1.09364
+Étampes,48.43507,2.16233
+Mons-en-Barœul,50.63333,3.11667
+Agde,43.31083,3.47583
+Saint-Ouen-l'Aumône,49.04353,2.12134
+Vertou,47.16878,-1.4729
+Montgeron,48.70543,2.45039
+Maisons-Laffitte,48.95264,2.14521
+Le Puy-en-Velay,45.04366,3.88523
+Le Petit-Quevilly,49.41338,1.06155
+Lormont,44.8765,-0.51919
+Olivet,47.86219,1.8991
+Ozoir-la-Ferrière,48.76699,2.66871
+Le Plessis-Robinson,48.78889,2.27078
+Cenon,44.85614,-0.53355
+Combs-la-Ville,48.66497,2.56957
+Dax,43.71032,-1.05366
+Frontignan,43.44775,3.75524
+Voiron,45.36471,5.5856
+Loos,50.60982,3.01874
+Le Mée-sur-Seine,48.53157,2.62829
+Villeneuve-la-Garenne,48.93935,2.31478
+Fécamp,49.75787,0.37457
+Cormeilles-en-Parisis,48.97111,2.20491
+Sainte-Foy-lès-Lyon,45.73375,4.80259
+Verdun,49.15964,5.3829
+Vélizy-Villacoublay,48.78198,2.19395
+Saint-Lô,49.11624,-1.09031
+Achères,48.96115,2.06882
+Lunéville,48.59273,6.49383
+Deuil-la-Barre,48.97674,2.32722
+La Celle-Saint-Cloud,48.85029,2.14523
+Annecy-le-Vieux,45.91971,6.14393
+Sceaux,48.77644,2.29026
+Lannion,48.73264,-3.45657
+Denain,50.3293,3.3943
+Allauch,43.33573,5.48201
+Concarneau,47.87536,-3.91896
+Eysines,44.88442,-0.65141
+Croix,50.67846,3.1493
+Forbach,49.18848,6.89255
+Manosque,43.82883,5.78688
+Saint-Mandé,48.83864,2.41579
+Plaine du Var,43.68248,7.20179
+Montmorency,48.98826,2.3434
+Porte Saint-Martin,48.87153,2.36015
+Gardanne,43.45491,5.46913
+Les Lilas,48.87992,2.42057
+Fleury-les-Aubrais,47.93328,1.91811
+Dammarie-les-Lys,48.51667,2.65
+Roissy-en-Brie,48.79159,2.64747
+Saint-Genis-Laval,45.69542,4.79316
+Saint-Louis,47.59206,7.55923
+Cognac,45.69581,-0.32867
+Saint-Michel-sur-Orge,48.63479,2.30831
+Longjumeau,48.69307,2.29431
+Bressuire,46.84158,-0.49042
+Vauréal,49.03333,2.03333
+Lons-le-Saunier,46.67535,5.55575
+Ploemeur,47.73512,-3.42952
+Lagny-sur-Marne,48.86667,2.71667
+Sedan,49.70187,4.94028
+Orly,48.74792,2.39253
+Saint-Vincent de Paul,48.88075,2.35513
+Pontarlier,46.90347,6.35542
+Chamalières,45.77364,3.06703
+Meylan,45.20978,5.77762
+Montceau-les-Mines,46.66667,4.36667
+Halluin,50.78628,3.12611
+Riom,45.89362,3.11264
+Chevilly-Larue,48.76476,2.3503
+Croulebarbe,48.81003,2.35403
+La Defense,48.89198,2.23881
+Sainte-Marguerite,43.26196,5.40125
+Romorantin-Lanthenay,47.36667,1.75
+Mantes-la-Ville,48.97374,1.70253
+Pertuis,43.69415,5.50291
+Morsang-sur-Orge,48.66181,2.35338
+Vesoul,47.62604,6.14251
+Saint-Jean-de-Braye,47.91303,1.97705
+Les Pennes-Mirabeau,43.41012,5.30838
+Cluses,46.06251,6.57497
+Bourg-lès-Valence,44.94703,4.89463
+Villefontaine,45.61278,5.15058
+Saint-Gratien,48.9735,2.28729
+Les Pavillons-sous-Bois,48.90683,2.50648
+Fontainebleau,48.40908,2.70177
+Hem,50.65256,3.18681
+Nogent-sur-Oise,49.27158,2.47074
+Bagnols-sur-Cèze,44.16259,4.61974
+Couëron,47.21473,-1.72452
+Écully,45.77437,4.77758
+Cran-Gevrier,45.9,6.1
+Wasquehal,50.67043,3.13382
+Mandelieu-la-Napoule,43.54577,6.93734
+Vendôme,47.79292,1.06556
+Louviers,49.21667,1.16667
+Gujan-Mestras,44.636,-1.06815
+Sanary-sur-Mer,43.11985,5.80155
+Senlis,49.20724,2.58661
+Albertville,45.67452,6.39061
+Limeil-Brévannes,48.7448,2.48705
+Jouy-le-Moutier,49.01068,2.04028
+Marmande,44.50361,0.16546
+Royan,45.62811,-1.03153
+Maurepas,48.76486,1.92923
+Digne-les-Bains,44.09252,6.23199
+Mougins,43.60068,6.99523
+Challans,46.8458,-1.87942
+Sélestat,48.26195,7.4489
+Garches,48.84226,2.18232
+Chilly-Mazarin,48.71489,2.31638
+Bourg-la-Reine,48.77888,2.31781
+Équeurdreville-Hainneville,49.64868,-1.65306
+Cournon-d'Auvergne,45.74123,3.19643
+Saint-Roch,43.71486,7.29195
+Chaville,48.80565,2.18864
+Neuilly-Plaisance,48.86342,2.506
+Bonneuil-sur-Marne,48.7695,2.4793
+Sorgues,44.01023,4.87381
+Vence,43.72254,7.11183
+Saint-Barthélémy,43.33105,5.40241
+Le Plessis-Trévise,48.81074,2.57363
+Bar-le-Duc,48.77275,5.16108
+Seynod,45.88549,6.08831
+Mitry-Mory,48.98333,2.61667
+Carvin,50.49235,2.95815
+Limay,48.99553,1.74081
+La Flèche,47.69815,-0.07553
+Plaisance-du-Touch,43.56554,1.29645
+La Chapelle-sur-Erdre,47.29964,-1.55239
+Avion,50.41038,2.83053
+Annonay,45.23992,4.6707
+Ronchin,50.59883,3.09056
+Mauguio,43.61692,4.00739
+Chennevières-sur-Marne,48.79702,2.54046
+Autun,46.95104,4.29869
+Saint-Avold,49.10465,6.70402
+Tourlaville,49.63829,-1.56639
+Saint-Omer,50.74834,2.26091
+Argentan,48.74441,-0.02023
+Givors,45.59063,4.76878
+Joinville-le-Pont,48.82538,2.47458
+Carquefou,47.29722,-1.4921
+Cestas,44.74471,-0.68194
+Castelnau-le-Lez,43.63605,3.90137
+Montigny-lès-Cormeilles,48.98201,2.20035
+La Crau,43.14962,6.07399
+Firminy,45.38956,4.2886
+Orsay,48.69572,2.18727
+Saint-Amand-les-Eaux,50.44718,3.43076
+La Pomme,43.28987,5.44153
+Le Pré-Saint-Gervais,48.88549,2.40422
+Lucé,48.43689,1.46359
+Les Clayes-sous-Bois,48.82206,1.98677
+La Baule-Escoublac,47.29221,-2.36395
+Salpêtrière,48.83732,2.35823
+Sin-le-Noble,50.36159,3.13113
+Toul,48.68075,5.89115
+Marseille 16,43.35982,5.33421
+Villeneuve-le-Roi,48.73684,2.40081
+Mazargues,43.24622,5.39788
+Saint-Jean-de-la-Ruelle,47.91127,1.86483
+Morlaix,48.57784,-3.82792
+Montargis,47.99696,2.73261
+Soisy-sous-Montmorency,48.98813,2.30156
+Bischheim,48.61612,7.75343
+Flers,48.73722,-0.57466
+Marly-le-Roi,48.86667,2.08333
+Lattes,43.56775,3.90279
+Saint-Cyr-sur-Loire,47.4,0.66667
+Fos-sur-Mer,43.43774,4.94457
+Arcueil,48.79993,2.33256
+Lingolsheim,48.55752,7.68253
+Vitré,48.12279,-1.20983
+Vitry-le-François,48.72472,4.58439
+Elbeuf,49.28669,1.00288
+Pamiers,43.1165,1.61079
+Montereau-Fault-Yonne,48.38333,2.95
+Tulle,45.26582,1.77233
+L'Isle-sur-la-Sorgue,43.91971,5.05141
+Octeville,49.62612,-1.64349
+Tassin-la-Demi-Lune,45.75499,4.78812
+Bouguenais,47.17941,-1.62468
+Verneuil-sur-Seine,48.97388,1.9648
+Verrières-le-Buisson,48.74565,2.26796
+Pontivy,48.06835,-2.96645
+Le Vésinet,48.89281,2.13308
+Sallanches,45.94423,6.63162
+Montivilliers,49.54518,0.18769
+Domont,49.02782,2.32638
+Blanquefort,44.91065,-0.63758
+Douarnenez,48.09542,-4.32904
+Le Camas,43.29469,5.39415
+Osny,49.0701,2.06277
+Le Pecq,48.89317,2.10371
+Guérande,47.32829,-2.42934
+Floirac,44.83061,-0.52675
+Saint-Cyr-l'École,48.79865,2.06814
+Laxou,48.68372,6.14929
+Fontenay-le-Comte,46.46671,-0.80624
+Moissy-Cramayel,48.62605,2.60125
+Saran,47.95013,1.87601
+Bry-sur-Marne,48.83811,2.52488
+Cesson-Sévigné,48.1212,-1.603
+Le Pontet,43.96119,4.86008
+Montbrison,45.60752,4.06525
+Faches-Thumesnil,50.58333,3.06667
+Viroflay,48.80078,2.16181
+Les Sables-d'Olonne,46.49687,-1.7847
+Saint-Loup,43.27766,5.43133
+Saint-Leu-la-Forêt,49.01667,2.25
+Saint-Fons,45.70875,4.85325
+Landerneau,48.4515,-4.25175
+Saint-Avertin,47.36357,0.73993
+Châteaudun,48.07086,1.33783
+Issoire,45.54422,3.24901
+Gien,47.69332,2.63094
+Bayeux,49.27732,-0.7039
+Gentilly,48.81294,2.3417
+Château-Thierry,49.04636,3.40304
+Port-de-Bouc,43.40657,4.9809
+St. Egreve,45.23313,5.68154
+Villers-lès-Nancy,48.67333,6.15283
+Brie-Comte-Robert,48.69247,2.6109
+Boissy-Saint-Léger,48.75149,2.51163
+Guéret,46.17185,1.87166
+Chenôve,47.29323,5.00457
+Lourdes,43.09461,-0.04611
+Wittenheim,47.8109,7.32756
+Canteleu,49.44065,1.02459
+Haubourdin,50.60826,2.99143
+Crépy-en-Valois,49.23359,2.88807
+Berck-Plage,50.40704,1.56446
+Les Herbiers,46.87095,-1.0156
+Yutz,49.35571,6.1926
+Outreau,50.70535,1.5897
+Berck,50.4,1.6
+Mayenne,48.30337,-0.61383
+Audincourt,47.48327,6.85341
+Balma,43.61111,1.49944
+Hautmont,50.25077,3.92143
+Lognes,48.83541,2.62998
+Hayange,49.32881,6.06278
+Les Moulins,43.67523,7.20456
+Tergnier,49.65607,3.30107
+Carrières-sous-Poissy,48.94952,2.04068
+Illzach,47.7742,7.35175
+Pont-à-Mousson,48.90702,6.05635
+Cugnaux,43.53635,1.34428
+Éragny,49.01667,2.1
+Noisiel,48.84868,2.62435
+La Blancarde,43.30047,5.40563
+Saint-Pierre-des-Corps,47.38623,0.74849
+Coulommiers,48.81451,3.08498
+Montesson,48.90924,2.13754
+Saint-Maximin-la-Sainte-Baume,43.44813,5.86081
+Les Olives,43.32393,5.4584
+Noyon,49.58333,3
+Porte Saint-Denis,48.87363,2.35197
+Brignoles,43.4058,6.06172
+Avon,48.40219,2.72022
+Billère,43.30264,-0.39733
+Bailleul,50.73592,2.73594
+Courcouronnes,48.61429,2.40762
+Rive-de-Gier,45.52755,4.61589
+Mende,44.52161,3.49978
+Beaucaire,43.80806,4.64417
+Wattignies,50.58639,3.04394
+Tarascon,43.80583,4.66028
+Sablé-sur-Sarthe,47.83765,-0.33294
+Saint-Sylvestre,43.72254,7.24991
+Montmagny,48.97338,2.34688
+Bollène,44.28124,4.74891
+Longwy,49.5217,5.76192
+Sarrebourg,48.73558,7.0572
+L'Ariane,43.74726,7.30024
+Mennecy,48.56903,2.44384
+La Chapelle-Saint-Luc,48.31734,4.03988
+Vire,48.83849,-0.88929
+Romilly-sur-Seine,48.51085,3.72634
+Cusset,46.13452,3.45639
+Bruz,48.02459,-1.74709
+Saint-Jean-de-Luz,43.38871,-1.66267
+Freyming-Merlebach,49.15,6.78333
+Quartier du Port,43.70018,7.28528
+Anzin,50.37201,3.50387
+Bercy,48.83828,2.38167
+Saint-Just,43.317,5.40587
+Creutzwald,49.20531,6.69668
+Hendaye,43.35809,-1.7744
+Issoudun,46.94848,1.99362
+Saint-Tronc,43.27093,5.42285
+Villeneuve-Loubet,43.6579,7.12233
+Saint-Just-Saint-Rambert,45.49973,4.24141
+Granville,48.83792,-1.59714
+Hennebont,47.80479,-3.27812
+Saint-Maurice,48.82182,2.42716
+Châlette-sur-Loing,48.01337,2.73587
+Belle de Mai,43.31184,5.38541
+Châteaurenard,43.88169,4.85493
+Fourmies,50.01532,4.04784
+Berre-l'Étang,43.47809,5.17044
+Villefranche-de-Rouergue,44.35166,2.03702
+Montfavet,43.93335,4.87342
+Nemours,48.27511,2.69078
+Ollioules,43.1399,5.84766
+Lons,43.31505,-0.41105
+Caudry,50.1249,3.41186
+Plérin,48.53451,-2.76975
+Longuenesse,50.73395,2.2352
+La Rose,43.32889,5.42859
+Val-de-Reuil,49.27385,1.21021
+Cinq Avenues,43.30375,5.39761
+Lys-lez-Lannoy,50.66667,3.21667
+Guipavas,48.43411,-4.40197
+Thiers,45.85654,3.54758
+Pont-Sainte-Maxence,49.30168,2.60467
+Avrillé,47.50663,-0.58955
+Woippy,49.15111,6.15132
+Raismes,50.38333,3.48333
+Bois-Guillaume,49.4602,1.12219
+Moissac,44.1045,1.08474
+Plougastel-Daoulas,48.37368,-4.36978
+Rixheim,47.7497,7.40203
+Saint-Brice-sous-Forêt,49.00132,2.35361
+Saint-Giniez,43.26946,5.38566
+Sainte-Maxime,43.30907,6.63849
+Saint-François,46.41537,3.90542
+Harnes,50.44643,2.90481
+Méru,49.23333,2.13333
+La Motte-Servolex,45.59702,5.86724
+Voisins-le-Bretonneux,48.75793,2.05137
+Bois-d'Arcy,48.79966,2.02325
+Seyssinet-Pariset,45.17675,5.69387
+Villeneuve-lès-Avignon,43.96773,4.79258
+Barentin,49.54533,0.95515
+Pasteur,43.72106,7.28294
+Yzeure,46.56596,3.35446
+Château-d'Olonne,46.50382,-1.74097
+Roncq,50.7533,3.12131
+Beausoleil,43.74311,7.4225
+Le Chambon-Feugerolles,45.39145,4.32149
+Mouvaux,50.69944,3.13429
+Ambérieu-en-Bugey,45.95932,5.3516
+Castelsarrasin,44.04042,1.10666
+Le Raincy,48.89916,2.52298
+Saint-Gilles,43.67656,4.43024
+Bouc-Bel-Air,43.45217,5.413
+Chauny,49.61514,3.21857
+Gravelines,50.98651,2.12807
+Aubenas,44.61975,4.39033
+Bolbec,49.57321,0.47339
+Nogent-le-Rotrou,48.32157,0.82177
+Plouzané,48.38131,-4.61805
+Amilly,47.97281,2.77186
+Stiring-Wendel,49.20198,6.9317
+Rumilly,45.86116,5.94513
+Graulhet,43.76688,1.98938
+Sainte-Luce-sur-Loire,47.25508,-1.48269
+Châteaubriant,47.71675,-1.37643
+Valfin-lès-Saint-Claude,46.43758,5.85513
+Ambarès-et-Lagrave,44.92737,-0.49141
+Andrésy,48.98235,2.05687
+Les Ponts-de-Cé,47.42315,-0.52477
+Pornic,47.11581,-2.10331
+Périer,43.27755,5.37925
+Genas,45.73131,5.00211
+Carrières-sur-Seine,48.90687,2.1792
+Épinay-sous-Sénart,48.6897,2.51186
+Arnouville,48.98333,2.41667
+Juvignac,43.61389,3.81056
+Riedisheim,47.74847,7.36716
+Pierrelatte,44.37549,4.70314
+Le Bourget,48.93405,2.43584
+Kingersheim,47.791,7.32647
+Amboise,47.41249,0.98266
+Provins,48.55897,3.29939
+Bruges,44.88287,-0.61222
+Mont-Alban,43.7012,7.30014
+Valbonne,43.63292,6.99911
+La Madeleine,43.71298,7.2241
+Fontenay-le-Fleury,48.81253,2.04863
+Oloron-Sainte-Marie,43.19441,-0.61069
+Valentigney,47.46388,6.83168
+Gaillac,43.9016,1.89686
+Saint-Orens-de-Gameville,43.55182,1.53413
+Triel-sur-Seine,48.97818,2.00743
+Ramonville-Saint-Agne,43.54618,1.47491
+Guebwiller,47.91667,7.2
+Comines,50.7615,3.01063
+Vaires-sur-Marne,48.87649,2.63982
+Roquebrune-sur-Argens,43.44313,6.63772
+Notre-Dame Limite,43.38165,5.36269
+Saverne,48.74164,7.36221
+Castelnaudary,43.31814,1.95339
+Brignais,45.67383,4.75418
+Saint-Claude,46.38679,5.86473
+Saint-Martin-Boulogne,50.72691,1.61864
+Maromme,49.47925,1.02375
+Bernay,49.08888,0.59858
+Juvisy-sur-Orge,48.68333,2.38333
+Gisors,49.28178,1.7801
+Lamballe,48.46808,-2.51781
+Le Pradet,43.10545,6.0235
+Arcachon,44.66126,-1.17255
+Quimperlé,47.87215,-3.54994
+Somain,50.35961,3.28108
+Montolivet,43.31715,5.4235
+Bischwiller,48.76826,7.85406
+Beaumont,45.75165,3.08294
+Château-Gontier,47.82705,-0.70512
+Fameck,49.29895,6.10915
+Auray,47.66692,-2.98421
+Rognac,43.48761,5.23387
+Dinan,48.45553,-2.05049
+Seclin,50.54873,3.02731
+L'Archet,43.69415,7.2329
+Saint-Gaudens,43.10813,0.72318
+Saint-Cyr-sur-Mer,43.18048,5.7012
+Rouet,43.27808,5.39158
+Ponthierry,48.53366,2.54419
+L'Union,43.66042,1.48264
+Obernai,48.46313,7.481
+Saint-Fargeau-Ponthierry,48.55713,2.5284
+Talant,47.33693,5.00888
+Saint-Barnabé,43.3,5.41667
+Francheville,45.73637,4.76358
+Solliès-Pont,43.19009,6.04115
+L'Isle-d'Abeau,45.6196,5.22466
+Montataire,49.259,2.43777
+Villetaneuse,48.95833,2.34167
+Saint-Mauront,43.31552,5.37538
+Dinard,48.63293,-2.06274
+Saint-Amand-Montrond,46.72284,2.50494
+Bully-les-Mines,50.4438,2.72703
+Nœux-les-Mines,50.48333,2.66667
+Valenton,48.74527,2.46467
+Le Pont-de-Claix,45.12321,5.69782
+Allonnes,47.96744,0.16023
+Cimiez,43.72045,7.27872
+Aubergenville,48.95996,1.85467
+Le Relecq-Kerhuon,48.40817,-4.39676
+Orthez,43.48834,-0.77266
+Saint-Paul-lès-Dax,43.72566,-1.05283
+Roquebrune-Cap-Martin,43.76408,7.48207
+La Queue-en-Brie,48.7852,2.58112
+Porto-Vecchio,41.59101,9.27947
+Vernouillet,48.7209,1.36951
+Vaux-le-Pénil,48.52803,2.69165
+Trélazé,47.44629,-0.46652
+Bonneville,46.0802,6.40726
+Bellegarde-sur-Valserine,46.10787,5.82421
+Bruay-sur-l'Escaut,50.39918,3.54379
+Marly,50.34556,3.54959
+Gaillard,46.1853,6.20693
+Passy,45.92341,6.69562
+Cosne-Cours-sur-Loire,47.41101,2.92528
+Apt,43.87638,5.39635
+Parthenay,46.64832,-0.24672
+Mondeville,49.17497,-0.32238
+Méricourt,50.40116,2.86246
+Ploufragan,48.49005,-2.79605
+Briançon,44.89978,6.64201
+Castanet-Tolosan,43.5159,1.4986
+Saint-Martin-de-Crau,43.63955,4.8127
+Tarnos,43.5417,-1.46281
+Saint-Junien,45.88746,0.90158
+Joigny,47.98288,3.40096
+Baille,43.2877,5.39804
+Thouars,46.9815,-0.21175
+Riquier,43.70507,7.28714
+Châteauneuf-les-Martigues,43.38383,5.16403
+Oissel-sur-Seine,49.33309,1.09413
+Figeac,44.60894,2.03155
+Mazamet,43.49275,2.3736
+Ville-d'Avray,48.82358,2.19311
+Mions,45.66302,4.95292
+Auchel,50.50345,2.47346
+Étaples,50.52194,1.63319
+Ussel,45.54804,2.30917
+Morangis,48.70383,2.33908
+Guilherand-Granges,44.93278,4.87372
+Bon-Secours,43.31923,5.38426
+Saint-Saulve,50.37141,3.55612
+Bondues,50.70196,3.09497
+Ostwald,48.54369,7.71099
+Yvetot,49.61744,0.75814
+Soyaux,45.64052,0.19752
+Saint-André-les-Vergers,48.28527,4.0521
+Sainte-Savine,48.29637,4.04642
+L'Isle-Adam,49.10744,2.22818
+Olonne-sur-Mer,46.53524,-1.77293
+Canet-en-Roussillon,42.7,3.01667
+Malpassé,43.3217,5.41551
+Hirson,49.92262,4.08259
+Cernay,47.8097,7.17699
+Sarlat-la-Canéda,44.88902,1.21656
+Plan-de-Cuques,43.34753,5.46398
+Saint-Max,48.70426,6.20686
+Le Portel,50.70559,1.57574
+Chantilly,49.19461,2.47124
+Claye-Souilly,48.94492,2.68566
+Aubière,45.75082,3.11078
+Clermont,49.37897,2.41258
+Marly,49.06382,6.15427
+Héricourt,47.57305,6.76139
+Jeumont,50.29658,4.10108
+Enghien-les-Bains,48.96667,2.31667
+Rombas,49.24946,6.09398
+Le Cabot,43.25884,5.41729
+Saint-André-lez-Lille,50.66667,3.05
+Hœnheim,48.62224,7.75549
+Chambray-lès-Tours,47.33537,0.70286
+Carros,43.79246,7.18745
+Pernes-les-Fontaines,43.99802,5.05906
+Limoux,43.05487,2.22173
+Marquette-lez-Lille,50.67628,3.06613
+Monteux,44.03618,4.9963
+Tarare,45.89614,4.433
+Vauvert,43.69386,4.27587
+Vieux-Condé,50.45944,3.56738
+Riorges,46.04378,4.04255
+Florange,49.32373,6.1212
+Croissy-sur-Seine,48.87925,2.13836
+Biscarrosse,44.39454,-1.16721
+Montigny-en-Gohelle,50.4254,2.93902
+Dugny,48.95371,2.41734
+Sassenage,45.21266,5.6629
+Sallaumines,50.41749,2.86174
+Chevigny-Saint-Sauveur,47.29908,5.13367
+Chamonix,45.92375,6.86933
+Oignies,50.46331,2.99376
+Albert,50.00091,2.65096
+Pornichet,47.26682,-2.33794
+Tournon-sur-Rhône,45.06667,4.83333
+Saint-Rémy-de-Provence,43.78848,4.83167
+Loudéac,48.1776,-2.7558
+Déville-lès-Rouen,49.46942,1.05214
+Fosses,49.09808,2.50957
+Annoeullin,50.52925,2.9318
+Mainvilliers,48.45003,1.45607
+Varennes-Vauzelles,47.01678,3.14037
+La Capelette,43.28086,5.406
+Vernier,43.70727,7.25911
+Carmaux,44.04963,2.1581
+Bures-sur-Yvette,48.69981,2.17064
+Saint-Estève,42.7131,2.84152
+Aire-sur-la-Lys,50.63871,2.39876
+Saint-Brevin-les-Pins,47.24693,-2.16647
+Roche-la-Molière,45.43088,4.3282
+Quetigny,47.31667,5.11667
+Courrières,50.45701,2.94725
+Douchy-les-Mines,50.3008,3.3927
+Dourdan,48.52772,2.01113
+Saint-Marcel,43.28745,5.46604
+Jarville-la-Malgrange,48.66697,6.20269
+Andernos-les-Bains,44.74572,-1.10355
+Behren-lès-Forbach,49.16949,6.93933
+Septèmes-les-Vallons,43.39834,5.36596
+Wittelsheim,47.80947,7.24154
+Condé-sur-l'Escaut,50.45436,3.58884
+Voreppe,45.29484,5.63192
+Valréas,44.3849,4.99125
+La Ferté-Bernard,48.18723,0.65247
+Tinqueux,49.25,3.98333
+Eybens,45.14771,5.75014
+Saint-Pancrace,43.74406,7.23967
+Amnéville,49.25671,6.13414
+Lavaur,43.69886,1.81211
+Luçon,46.45493,-1.16629
+Montlouis-sur-Loire,47.38845,0.83208
+La Trinité,43.7405,7.314
+Saint-Julien-en-Genevois,46.14434,6.08256
+Aniche,50.32995,3.25346
+Caudebec-lès-Elbeuf,49.28082,1.02195
+Lillers,50.56345,2.48042
+Bourg-de-Péage,45.03151,5.04993
+Saint-Jérôme,43.33404,5.41733
+Gérardmer,48.07346,6.87787
+Saint-Lazare,43.30545,5.37443
+Villers-Cotterêts,49.25311,3.09003
+Isbergues,50.62328,2.45902
+Panazol,45.83871,1.30995
+Argeles,42.54714,3.02253
+Bussy-Saint-Georges,48.84099,2.70165
+La Roche-sur-Foron,46.07111,6.3045
+Pont-Saint-Esprit,44.25656,4.6478
+Carabacel,43.70803,7.27889
+Villebon-sur-Yvette,48.70594,2.24019
+Pierre-Bénite,45.70359,4.82424
