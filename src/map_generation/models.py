@@ -162,17 +162,22 @@ class Map:
 
 
 
-    def load_map(self, city_data: Path, street_data:Path) -> None:
+    def load_map(self, city_data: Path, street_data:Path = None) -> None:
         """
         Load the map data from a file.
         :param city_data: Path to the file containing city data.
         :type city_data: Path
-        :param street_data: Path to the file containing street data.
+        :param street_data: Path to the file containing street data (optional).
         :type street_data: Path
         :return None
         """
         skipped_lines = self._load_cities(city_data)
         if skipped_lines:
-            print("Warning: Some cities were skipped due to formatting errors. Please check the city data file for details.")
+            print(
+                "Warning: Some cities were skipped due to formatting errors. Please check the city data file for details.")
             print(f"Skipped city indexes: {skipped_lines}")
-        self._load_streets(street_data)
+
+        if street_data is not None:
+            self._load_streets(street_data)
+        else:
+            self.streets = {}
