@@ -187,7 +187,7 @@ def save_cities_to_file(cities: list[City], file_path: Path) -> None:
     validate_cities_list(cities)
     validate_file_path(file_path)
 
-    with open(file_path, "w") as file:
+    with open(file_path, "w", encoding="utf-8") as file:
         for city in cities:
             file.write(f"{city.name},{city.latitude},{city.longitude}\n")
 
