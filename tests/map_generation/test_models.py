@@ -412,6 +412,13 @@ class TestLoadMap:
             assert city == self.cities[i]
         assert self.test_map.streets[self.cities[0]][self.cities[1]] == 25.0
 
+    def test_load_map_cities_only(self):
+        """Test loading map with only cities (street_data is None)."""
+        self.test_map.load_map(self.city_temp_file, None)
+        assert len(self.test_map.cities) == len(self.cities)
+        assert self.test_map.streets == {}
+
+
     def test_load_map_invalid_cities(self, capsys):
         """
         Test loading valid map with some invalid cities.

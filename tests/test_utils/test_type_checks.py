@@ -5,7 +5,8 @@ from src.utils.type_checks import (
     validate_cities_list,
     validate_street_data,
     validate_file_path,
-    validate_numeric_parameters
+    validate_numeric_parameters,
+    validate_strings
 )
 
 
@@ -556,4 +557,92 @@ class TestValidateMapObject:
         """Test Map with empty streets dict but valid cities."""
         map_no_streets = Map(cities=[self.city_a], streets={})
         self.validate_map_object(map_no_streets)  # Should not raise
+
+
+class TestValidateStrings:
+    """Test suite for validate_strings function."""
+
+    def test_valid_single_string(self):
+        """Test with single valid non-empty string."""
+        validate_strings({"username": "demo"})  # Should not raise
+
+    def test_valid_multiple_strings(self):
+        """Test with multiple valid non-empty strings."""
+        validate_strings({"username": "demo", "country": "FR", "name": "TestName"})  # Should not raise
+
+    def test_valid_empty_dict(self):
+        """Test with empty parameters dict."""
+        validate_strings({})  # Should not raise
+
+    def test_valid_special_characters(self):
+        """Test with strings containing special characters."""
+        validate_strings({"path": "/home/user@host/file-name_2024.txt"})  # Should not raise
+
+    def test_valid_unicode_strings(self):
+        """Test with unicode strings."""
+        validate_strings({"city": "Paris", "country": "Français"})  # Should not raise
+
+    def test_empty_string_single(self):
+        """Test with single empty string."""
+        with pytest.raises(ValueError, match="username cannot be empty"):
+            validate_strings({"username": ""})
+
+    def test_empty_string_multiple(self):
+        """Test with one empty string among multiple."""
+        with pytest.raises(ValueError, match="country cannot be empty"):
+            validate_strings({"username": "demo", "country": ""})
+
+    def test_invalid_type_int(self):
+        """Test with integer value."""
+        with pytest.raises(TypeError, match="username must be a string"):
+            validate_strings({"username": 123})
+
+    def test_invalid_type_float(self):
+        """Test with float value."""
+        with pytest.raises(TypeError, match="distance must be a string"):
+            validate_strings({"distance": 123.45})
+
+    def test_invalid_type_list(self):
+        """Test with list value."""
+        with pytest.raises(TypeError, match="cities must be a string"):
+            validate_strings({"cities": ["Paris", "Lyon"]})
+
+    def test_invalid_type_dict(self):
+        """Test with dict value."""
+        with pytest.raises(TypeError, match="config must be a string"):
+            validate_strings({"config": {"key": "value"}})
+
+    def test_invalid_type_none(self):
+        """Test with None value."""
+        with pytest.raises(TypeError, match="username must be a string"):
+            validate_strings({"username": None})
+
+    def test_invalid_type_boolean(self):
+        """Test with boolean value."""
+        with pytest.raises(TypeError, match="flag must be a string"):
+            validate_strings({"flag": True})
+
+    def test_multiple_invalid_values(self):
+        """Test with multiple invalid values - should catch first one."""
+        with pytest.raises(TypeError, match="username must be a string"):
+            validate_strings({"username": 123, "country": 456})
+
+    def test_first_valid_second_invalid(self):
+        """Test with first valid, second invalid."""
+        with pytest.raises(TypeError, match="country must be a string"):
+            validate_strings({"username": "demo", "country": 123})
+
+    def test_whitespace_only_string(self):
+        """Test with whitespace-only string (should be valid as it's not empty)."""
+        validate_strings({"username": "   "})  # Should not raise
+
+    def test_single_character_string(self):
+        """Test with single character string."""
+        validate_strings({"code": "A"})  # Should not raise
+
+    def test_very_long_string(self):
+        """Test with very long string."""
+        long_string = "x" * 10000
+        validate_strings({"data": long_string})  # Should not raise
+
 

@@ -77,3 +77,17 @@ def validate_numeric_parameters(params: dict[str, float]) -> None:
             raise TypeError(f"{param_name} must be a number.")
         if param_value <= 0:
             raise ValueError(f"{param_name} must be greater than zero.")
+
+def validate_strings(params: dict[str, str]) -> None:
+    """
+    Validate that all parameters in the dictionary are non-empty strings.
+    :param params: Dictionary of parameter names and values.
+    :type params: dict[str, str]
+    :raises TypeError: If any parameter is not a string.
+    :raises ValueError: If any parameter is an empty string.
+    """
+    for param_name, param_value in params.items():
+        if not isinstance(param_value, str):
+            raise TypeError(f"{param_name} must be a string.")
+        if not param_value:
+            raise ValueError(f"{param_name} cannot be empty.")
