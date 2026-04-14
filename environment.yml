@@ -9,4 +9,4 @@ dependencies:
   - requests=2.33.1
   - pip
   - pip:
-    - dotenv=0.9.9
+    - dotenv==0.9.9
