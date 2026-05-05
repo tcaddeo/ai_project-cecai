@@ -55,7 +55,7 @@ class Map:
 
         skipped_lines = []
 
-        with open(city_data, "r") as f:
+        with open(city_data, "r", encoding="utf-8") as f:
             index = 0
             for line in f:
                 try:
@@ -146,7 +146,7 @@ class Map:
 
         city_lookup = {city.index: city for city in self.cities}
 
-        with open(city_data, "r") as f:
+        with open(city_data, "r", encoding="utf-8") as f:
             try:
                 data = json.load(f)
             except json.JSONDecodeError as e:
