@@ -25,6 +25,10 @@ load_dotenv()
 GEONAMES_USERNAME = os.getenv("GEONAMES_USERNAME")
 DATA_DIR = Path(__file__).parent.parent / "data"
 
+# Parameters
+max_rows = 1000
+grid_size = 10  # 10x10 = 100 total scattered cities
+average_connections = 3  # Average number of streets per city
 
 if __name__ == "__main__":
     # Validate that GeoNames username is set
@@ -46,9 +50,6 @@ if __name__ == "__main__":
     source_cities_file = folder_path / "source_cities.txt"
     cities_file = map_folder / "cities.txt"
     streets_file = map_folder / "streets.json"
-    max_rows = 1000
-    grid_size = 10  # 10x10 = 100 total scattered cities
-    average_connections = 3  # Average number of streets per city
 
     # Step 1: Retrieve full city list from GeoNames API
     print(f"Step 1: Retrieving full city list for {country}...")
