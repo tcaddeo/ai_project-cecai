@@ -170,7 +170,7 @@ def _calculate_road_distance(
     straightline_distance = haversine_distance(city.latitude, city.longitude, target_city.latitude, target_city.longitude)
     random_percentage_increase = uniform(minimum_percentage_increase, maximum_percentage_increase)
     road_distance = straightline_distance * (1 + random_percentage_increase)
-    return road_distance
+    return round(road_distance, 2)
 
 def save_cities_to_file(cities: list[City], file_path: Path) -> None:
     """
@@ -211,7 +211,7 @@ def save_streets_to_file(streets:dict[City, dict[City, float]], file_path: Path)
     streets_data = {}
     for city, neighbors in streets.items():
         streets_data[str(city.index)] = {str(neighbor.index): distance for neighbor, distance in neighbors.items()}
-    
+
     with open(file_path, "w") as file:
         json.dump(streets_data, file, indent=2)
 
