@@ -198,4 +198,8 @@ def scatter_cities(grid_size:int, country:str, cities_path:Path):
                 scattered_cities.append(city_found)
                 used_indices.add(city_found.index)
 
+    # Re-index scattered cities from 0 to n-1
+    for new_index, city in enumerate(scattered_cities):
+        city.index = new_index
+
     return Map(scattered_cities, {})
