@@ -7,7 +7,7 @@ import shutil
 from src.utils.geonames_api import (
     _download_city_list,
     retrieve_city_list,
-    get_scattered_cities,
+    scatter_cities,
     _ALLOWED_COUNTRIES,
     _BOUNDING_BOXES
 )
@@ -192,8 +192,8 @@ class TestRetrieveCityList:
             retrieve_city_list("demo", "FR", "/invalid/path", 10)
 
 
-class TestGetScatteredCities:
-    """Tests for get_scattered_cities function"""
+class TestScatterCities:
+    """Tests for scatter_cities function"""
 
     def setup_method(self):
         """Create a temporary directory and mock data"""
@@ -205,25 +205,22 @@ class TestGetScatteredCities:
         """Clean up temporary directory"""
         shutil.rmtree(self.temp_dir)
 
-    @patch('src.utils.geonames_api.retrieve_city_list')
-    def test_get_scattered_cities_basic(self, mock_retrieve):
-        """Test basic grid filtering"""
-        # Create cities across different locations
+    def test_scatter_cities_basic(self):
+        """Test basic grid filtering with actual file"""
+        # Create and save cities across different locations
         cities = [
             City("Paris", 48.0, 2.0, 0),      # North-West area
             City("Marseille", 43.0, 5.0, 1),  # South area
             City("Strasbourg", 48.0, 7.0, 2), # North-East area
         ]
-        map_obj = Map(cities, {})
-        mock_retrieve.return_value = map_obj
+        save_cities_to_file(cities, self.cities_file)
 
-        result = get_scattered_cities(2, "demo", "FR", self.cities_file)
+        result = scatter_cities(2, "FR", self.cities_file)
 
         assert isinstance(result, Map)
         assert len(result.cities) > 0
 
-    @patch('src.utils.geonames_api.retrieve_city_list')
-    def test_get_scattered_cities_no_duplicates(self, mock_retrieve):
+    def test_scatter_cities_no_duplicates(self):
         """Test that no city appears twice in scattered cities"""
         cities = [
             City("Paris", 48.0, 2.0, 0),
@@ -231,55 +228,97 @@ class TestGetScatteredCities:
             City("Marseille", 43.0, 5.0, 2),
             City("Toulouse", 43.5, 1.0, 3),
         ]
-        map_obj = Map(cities, {})
-        mock_retrieve.return_value = map_obj
+        save_cities_to_file(cities, self.cities_file)
 
-        result = get_scattered_cities(2, "demo", "FR", self.cities_file)
+        result = scatter_cities(2, "FR", self.cities_file)
 
         scattered_indices = [city.index for city in result.cities]
         assert len(scattered_indices) == len(set(scattered_indices))
 
-    @patch('src.utils.geonames_api.retrieve_city_list')
-    def test_get_scattered_cities_respects_grid_size(self, mock_retrieve):
-        """Test that scattered cities count matches grid size"""
+    def test_scatter_cities_respects_grid_size(self):
+        """Test that scattered cities count does not exceed grid cells"""
         cities = [
             City(f"City_{i}", 41.3 + (i * 0.5), -5.1 + (i * 0.5), i)
             for i in range(20)
         ]
-        map_obj = Map(cities, {})
-        mock_retrieve.return_value = map_obj
+        save_cities_to_file(cities, self.cities_file)
 
         grid_size = 3
-        result = get_scattered_cities(grid_size, "demo", "FR", self.cities_file)
+        result = scatter_cities(grid_size, "FR", self.cities_file)
 
         # Max cities should be grid_size * grid_size (one per cell)
         assert len(result.cities) <= grid_size * grid_size
 
-    def test_get_scattered_cities_invalid_grid_size(self):
-        """Test with invalid grid size"""
+    def test_scatter_cities_invalid_grid_size_zero(self):
+        """Test with invalid grid size (zero)"""
         with pytest.raises(ValueError, match="must be greater than zero"):
-            get_scattered_cities(0, "demo", "FR", self.cities_file)
+            scatter_cities(0, "FR", self.cities_file)
 
-    def test_get_scattered_cities_invalid_country(self):
-        """Test with invalid country"""
+    def test_scatter_cities_invalid_grid_size_negative(self):
+        """Test with invalid grid size (negative)"""
+        with pytest.raises(ValueError, match="must be greater than zero"):
+            scatter_cities(-5, "FR", self.cities_file)
+
+    def test_scatter_cities_invalid_country(self):
+        """Test with invalid country code"""
         with pytest.raises(ValueError, match="Invalid country"):
-            get_scattered_cities(3, "demo", "XX", self.cities_file)
+            scatter_cities(3, "XX", self.cities_file)
 
-    def test_get_scattered_cities_invalid_username(self):
-        """Test with empty username"""
+    def test_scatter_cities_empty_country_string(self):
+        """Test with empty country string"""
         with pytest.raises(ValueError, match="cannot be empty"):
-            get_scattered_cities(3, "", "FR", self.cities_file)
+            scatter_cities(3, "", self.cities_file)
 
-    @patch('src.utils.geonames_api.retrieve_city_list')
-    def test_get_scattered_cities_returns_map_object(self, mock_retrieve):
-        """Test that result is a Map object"""
+    def test_scatter_cities_invalid_path_type(self):
+        """Test with invalid path type"""
+        with pytest.raises(TypeError, match="must be a Path object"):
+            scatter_cities(3, "FR", "/invalid/path")
+
+    def test_scatter_cities_file_not_found(self):
+        """Test when cities file does not exist"""
+        with pytest.raises(ValueError, match="Cities file not found"):
+            scatter_cities(3, "FR", self.cities_file)
+
+    def test_scatter_cities_returns_map_object(self):
+        """Test that result is a Map object with correct structure"""
         cities = [City("Paris", 48.0, 2.0, 0)]
-        map_obj = Map(cities, {})
-        mock_retrieve.return_value = map_obj
+        save_cities_to_file(cities, self.cities_file)
 
-        result = get_scattered_cities(2, "demo", "FR", self.cities_file)
+        result = scatter_cities(2, "FR", self.cities_file)
 
         assert isinstance(result, Map)
         assert isinstance(result.streets, dict)
         assert result.streets == {}
+
+    def test_scatter_cities_large_grid_many_cities(self):
+        """Test with larger grid and more cities"""
+        cities = [
+            City(f"City_{i}", 41.3 + (i * 0.1), -5.1 + (i * 0.1), i)
+            for i in range(50)
+        ]
+        save_cities_to_file(cities, self.cities_file)
+
+        grid_size = 5
+        result = scatter_cities(grid_size, "FR", self.cities_file)
+
+        # Should have at most one city per cell
+        assert len(result.cities) <= grid_size * grid_size
+        # All returned cities should be from original list
+        result_indices = {city.index for city in result.cities}
+        original_indices = {city.index for city in cities}
+        assert result_indices.issubset(original_indices)
+
+    def test_scatter_cities_single_grid_cell(self):
+        """Test with grid size of 1 (single cell covering entire country)"""
+        cities = [
+            City("Paris", 48.0, 2.0, 0),
+            City("Lyon", 45.5, 4.5, 1),
+            City("Marseille", 43.0, 5.0, 2),
+        ]
+        save_cities_to_file(cities, self.cities_file)
+
+        result = scatter_cities(1, "FR", self.cities_file)
+
+        # Should return only the first city in the single grid cell
+        assert len(result.cities) == 1
 

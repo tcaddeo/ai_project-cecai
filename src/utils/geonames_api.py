@@ -113,29 +113,37 @@ def retrieve_city_list(username:str, country:str, cities_path:Path, max_rows:int
 
     return map_obj
 
-
-def get_scattered_cities(grid_size:int, username:str, country:str, cities_path:Path):
+def scatter_cities(grid_size:int, country:str, cities_path:Path):
     """
-    Get scattered cities from a grid filtered by country.
+    Get scattered cities from a grid by applying cell-based filtering to a city file.
+    Cities are loaded from the pre-downloaded cities file and filtered by grid cell.
+    For each cell, the highest population city is selected if available.
+    If a cell has no cities, the closest city to the cell center is selected instead.
     :param grid_size: Number of rows and columns in the grid
-    :param username: GeoNames API username
+    :type grid_size: int
     :param country: Country code (e.g. "FR" for France)
-    :param cities_path: Path to the file where the city list is saved/will be saved
+    :type country: str
+    :param cities_path: Path to the file where the city list is saved
+    :type cities_path: Path
     :return: Map object containing scattered cities across the grid
-    :raises ValueError: If country is not valid or grid_size is invalid
+    :raises ValueError: If country is not valid, grid_size is invalid, or cities file doesn't exist
     :raises TypeError: If parameters have invalid types
     """
 
     # Validate parameters
     validate_numeric_parameters({"grid_size": grid_size})
-    validate_strings({"username": username, "country": country})
+    validate_strings({"country": country})
     validate_file_path(cities_path)
 
     if country not in _BOUNDING_BOXES:
-        raise ValueError(f"Invalid country {country}. Please choose from {_BOUNDING_BOXES.keys()}")
+        raise ValueError(f"Invalid country {country}. Please choose from {list(_BOUNDING_BOXES.keys())}")
 
-    # Retrieve all cities (from cache or API)
-    map_obj = retrieve_city_list(username, country, cities_path)
+    if not cities_path.exists():
+        raise ValueError(f"Cities file not found at {cities_path}. Please run retrieve_city_list first.")
+
+    # Load cities from file
+    map_obj = Map([], {})
+    map_obj.load_map(city_data=cities_path)
     all_cities = map_obj.cities
 
     north = _BOUNDING_BOXES[country]["north"]
@@ -150,6 +158,10 @@ def get_scattered_cities(grid_size:int, username:str, country:str, cities_path:P
     scattered_cities = []
     used_indices = set()
 
+    def _distance_to_point(city, lat, lon):
+        """Calculate Euclidean distance between city and a point"""
+        return ((city.latitude - lat) ** 2 + (city.longitude - lon) ** 2) ** 0.5
+
     for i in range(grid_size):
         for j in range(grid_size):
             # Define the bounds of the current cell
@@ -158,13 +170,32 @@ def get_scattered_cities(grid_size:int, username:str, country:str, cities_path:P
             cell_west = west + (j * lon_step)
             cell_east = cell_west + lon_step
 
+            # Calculate cell center
+            cell_center_lat = (cell_north + cell_south) / 2
+            cell_center_lon = (cell_west + cell_east) / 2
+
             # Find first city in this cell (they're sorted by population)
+            city_found = None
             for city in all_cities:
                 if (cell_south <= city.latitude <= cell_north and
                     cell_west <= city.longitude <= cell_east and
                     city.index not in used_indices):
-                    scattered_cities.append(city)
-                    used_indices.add(city.index)
+                    city_found = city
                     break
+
+            # If no city found in cell, find the closest city to cell center
+            if city_found is None:
+                min_distance = float('inf')
+                for city in all_cities:
+                    if city.index not in used_indices:
+                        distance = _distance_to_point(city, cell_center_lat, cell_center_lon)
+                        if distance < min_distance:
+                            min_distance = distance
+                            city_found = city
+
+            # Add the found city (if any)
+            if city_found is not None:
+                scattered_cities.append(city_found)
+                used_indices.add(city_found.index)
 
     return Map(scattered_cities, {})
