@@ -1,5 +1,5 @@
 from src.map_generation.models import City, Map
-from src.map_visualisation import visualize_map_graph
+from src.map_visualisation import visualize_map_graph, visualize_search_process
 
 
 class TestMapVisualisation:
@@ -9,7 +9,7 @@ class TestMapVisualisation:
 
     def setup_method(self):
         """
-        Generate mock data for testing map graph visualisation with edges and weights.
+        Generate mock data for testing map graph and search process visualisation.
         """
         self.city_a = City("City_A", 45.0, 7.0, 0)
         self.city_b = City("City_B", 46.0, 8.0, 1)
@@ -87,3 +87,46 @@ class TestMapVisualisation:
 
         assert "120.0 km" in content
         assert "85.5 km" in content
+
+    def test_visualize_search_process_creates_html_file(self, tmp_path):
+        """
+        Test visualize_search_process function to ensure it creates an HTML file.
+        """
+        output_path = tmp_path / "search_process.html"
+
+        visualize_search_process(
+            map_data=self.map_data,
+            output_path=output_path,
+            path=[self.city_a, self.city_b, self.city_c],
+            generated_order=[self.city_a, self.city_b, self.city_c],
+            expanded_order=[self.city_a, self.city_b],
+            start_city=self.city_a,
+            goal_city=self.city_c,
+        )
+
+        assert output_path.exists()
+        assert output_path.suffix == ".html"
+
+    def test_visualize_search_process_contains_search_information(self, tmp_path):
+        """
+        Test visualize_search_process function to ensure search process information is included in the generated HTML file.
+        """
+        output_path = tmp_path / "search_process.html"
+
+        visualize_search_process(
+            map_data=self.map_data,
+            output_path=output_path,
+            path=[self.city_a, self.city_b, self.city_c],
+            generated_order=[self.city_a, self.city_b, self.city_c],
+            expanded_order=[self.city_a, self.city_b],
+            start_city=self.city_a,
+            goal_city=self.city_c,
+        )
+
+        with open(output_path, "r", encoding="utf-8") as f:
+            content = f.read()
+
+        assert "Search process legend" in content
+        assert "Generated / discovered nodes" in content
+        assert "Expanded nodes" in content
+        assert "Final path" in content
