@@ -9,7 +9,7 @@ class TestMapVisualisation:
 
     def setup_method(self):
         """
-        Generate mock data for testing map graph visualisation.
+        Generate mock data for testing map graph visualisation with edges and weights.
         """
         self.city_a = City("City_A", 45.0, 7.0, 0)
         self.city_b = City("City_B", 46.0, 8.0, 1)
@@ -22,9 +22,16 @@ class TestMapVisualisation:
         ]
 
         self.streets = {
-            self.city_a: {},
-            self.city_b: {},
-            self.city_c: {},
+            self.city_a: {
+                self.city_b: 120.0,
+            },
+            self.city_b: {
+                self.city_a: 120.0,
+                self.city_c: 85.5,
+            },
+            self.city_c: {
+                self.city_b: 85.5,
+            },
         }
 
         self.map_data = Map(
@@ -63,3 +70,20 @@ class TestMapVisualisation:
         assert self.city_a.name in content
         assert self.city_b.name in content
         assert self.city_c.name in content
+
+    def test_visualize_map_graph_contains_edge_weights(self, tmp_path):
+        """
+        Test visualize_map_graph function to ensure edge weights are included in the generated HTML file.
+        """
+        output_path = tmp_path / "map_graph_with_edges.html"
+
+        visualize_map_graph(
+            map_data=self.map_data,
+            output_path=output_path,
+        )
+
+        with open(output_path, "r", encoding="utf-8") as f:
+            content = f.read()
+
+        assert "120.0 km" in content
+        assert "85.5 km" in content
