@@ -1,1 +1,1 @@
-from .map_visualisation import visualize_map_graph
+from .map_visualisation import visualize_search_process, visualize_map_graph
