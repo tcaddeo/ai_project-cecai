@@ -10,6 +10,7 @@ class Node:
     """Simple node for tree search - only tracks city and parent"""
     city: City
     parent: Optional['Node'] = None
+    depth: int = 0
 
     def get_path(self) -> list[City]:
         """Reconstruct the path from start to this node
