@@ -1,3 +1,5 @@
+import pytest
+
 from src.map_generation.models import City, Map
 from src.map_visualisation import visualize_map_graph, visualize_search_process
 
@@ -130,3 +132,38 @@ class TestMapVisualisation:
         assert "Generated / discovered nodes" in content
         assert "Expanded nodes" in content
         assert "Final path" in content
+
+    def test_visualize_empty_map(self, tmp_path):
+        """
+        Tests that the visualize_map_graph function raises a ValueError if there are no cities in the map.
+        """
+        output_path = tmp_path / "map_graph.html"
+
+        with pytest.raises(ValueError):
+            map_data = Map(
+                cities=[],
+                streets={}
+            )
+            visualize_map_graph(map_data=map_data, output_path=output_path)
+
+    def test_visualize_search_process_falls_back_to_explored_order(self, tmp_path):
+        """
+        Test visualize_search_process function falls back to explored_order when expanded_order is None.
+        """
+        output_path = tmp_path / "search_process_explored.html"
+
+        visualize_search_process(
+            map_data=self.map_data,
+            output_path=output_path,
+            explored_order=[self.city_a, self.city_b],
+            expanded_order=None,
+        )
+
+        assert output_path.exists()
+
+        with open(output_path, "r", encoding="utf-8") as f:
+            content = f.read()
+
+        # Confirms the map generated properly using the explored_order cities
+        assert self.city_a.name in content
+        assert self.city_b.name in content
