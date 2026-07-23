@@ -16,10 +16,11 @@ class TestNode:
     def test_node_creation_with_city_only(self):
         """Test creating a node with just a city"""
         city = City("Paris", 48.0, 2.0, 0)
-        node = Node(city=city)
+        node = Node(city=city, depth=1)
 
         assert node.city == city
         assert node.parent is None
+        assert node.depth == 1
 
     def test_node_creation_with_parent(self):
         """Test creating a node with a parent"""
