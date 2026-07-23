@@ -10,4 +10,4 @@ dependencies:
   - pip
   - pip:
     - dotenv==0.9.9
-    - folium
+    - folium==0.20.0
