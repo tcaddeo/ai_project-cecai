@@ -441,3 +441,38 @@ class TestEdgeCases:
         assert path[0] == cities[0]
         assert path[-1] == cities[4]
 
+class TestExploredHooks:
+    """Unit tests for _mark_explored and _is_explored hooks in SearchAlgorithm base class."""
+
+    def test_mark_explored_adds_city_to_explored_set(self):
+        """Test that _mark_explored adds the city to self.explored."""
+        algo = SimpleSearchAlgorithm()
+        algo.explored = set()
+        paris = City("Paris", 48.8566, 2.3522, 0)
+
+        algo._mark_explored(paris)
+
+        assert paris in algo.explored
+        assert len(algo.explored) == 1
+
+    def test_is_explored_returns_correct_status_ignoring_parent_node(self):
+        """
+        Test that _is_explored returns True if city is in self.explored,
+        and False if not, verifying that parent_node is safely ignored.
+        """
+        algo = SimpleSearchAlgorithm()
+        algo.explored = set()
+
+        paris = City("Paris", 48.8566, 2.3522, 0)
+        lyon = City("Lyon", 45.7640, 4.8357, 1)
+
+        algo.explored.add(paris)
+        dummy_node = Node(city=lyon)
+
+        # Checked against explored set
+        assert algo._is_explored(paris) is True
+        assert algo._is_explored(paris, parent_node=dummy_node) is True
+
+        # Unvisited city
+        assert algo._is_explored(lyon) is False
+        assert algo._is_explored(lyon, parent_node=dummy_node) is False

@@ -11,6 +11,7 @@ class TestIterativeDeepeningDFSInitialization:
         """Test initializing the algorithm with max depth"""
         algo = IterativeDeepeningDFS(max_depth=5)
         assert algo.max_depth == 5
+        assert algo.current_depth_limit == algo.max_depth
 
 
 class TestEnqueue:
@@ -33,10 +34,10 @@ class TestEnqueue:
         assert algo.frontier == [node2, node1]
 
 
-class TestIsInPath:
+class TestIsExplored:
     """Test cases for _is_in_path helper method"""
 
-    def test_is_in_path_returns_true_for_ancestors(self):
+    def test_is_explored_returns_true_for_ancestors(self):
         """Test that _is_in_path identifies ancestors in the current branch"""
         algo = IterativeDeepeningDFS(max_depth=3)
 
@@ -48,11 +49,11 @@ class TestIsInPath:
         node2 = Node(city=city2, parent=node1)
         node3 = Node(city=city3, parent=node2)
 
-        assert algo._is_in_path(node3, city1) is True
-        assert algo._is_in_path(node3, city2) is True
-        assert algo._is_in_path(node3, city3) is True
+        assert algo._is_explored(city1, node3) is True
+        assert algo._is_explored(city2, node3) is True
+        assert algo._is_explored(city3, node3) is True
 
-    def test_is_in_path_returns_false_for_unvisited_city(self):
+    def test_is_explored_returns_false_for_unvisited_city(self):
         """Test that _is_in_path returns False when target city is not in ancestry"""
         algo = IterativeDeepeningDFS(max_depth=3)
 
@@ -63,7 +64,7 @@ class TestIsInPath:
         node1 = Node(city=city1)
         node2 = Node(city=city2, parent=node1)
 
-        assert algo._is_in_path(node2, city3) is False
+        assert algo._is_explored(city3, node2) is False
 
 
 class TestIterativeDeepeningDFSSolve:
@@ -170,7 +171,6 @@ class TestIterativeDeepeningDFSSolve:
         path = algo.solve(map_obj, city1, city3)
 
         assert path == [city1, city2, city3]
-
 
 class TestIterativeDeepeningDFSOptimality:
     """Test cases verifying ID-DFS properties (e.g., finding shallower solutions first)"""
