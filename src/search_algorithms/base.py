@@ -29,9 +29,30 @@ class SearchAlgorithm(ABC):
     Template Method Pattern: Implements general tree search algorithm.
     Subclasses must implement _add_to_frontier() to define their search strategy.
     """
+    def solve(self, map: Map, start:City, goal:City) -> list[City] | None:
+        """Solves the search algorithm
+        :param map: Map to search
+        :type map: Map
+        :param start: Starting city
+        :type start: City
+        :param goal: Goal city
+        :type goal: City
+        :return: List of City objects
+        :rtype: list[City] | None
+        """
+        return self._general_search_tree(map, start, goal)
 
-    def solve(self, map:Map, start:City, goal:City):
-        """General tree search algorithm"""
+    def _general_search_tree(self, map:Map, start:City, goal:City) -> list[City] | None:
+        """General tree search algorithm
+        :param map: Map to search
+        :type map: Map
+        :param start: Starting city
+        :type start: City
+        :param goal: Goal city
+        :type goal: City
+        :return: a list of City objects
+        :rtype: list[City] | None
+        """
         self.frontier = [Node(city=start)]
         self.explored = set()  # Reset for each search
 
@@ -41,7 +62,7 @@ class SearchAlgorithm(ABC):
             if node.city == goal:
                 return self.solution(node)
 
-            self.explored.add(node.city)
+            self._mark_explored(node.city)
 
             # Here metrics will be added (total number of expanded nodes, etc.)
 
@@ -63,6 +84,25 @@ class SearchAlgorithm(ABC):
         :rtype: Node
         """
         return self.frontier.pop(0)
+
+    def _mark_explored(self, city:City) -> None:
+        """Default hook for marking a city as explored. Algorithms that use different strategies (ID-DFS) override this method.
+        :param city: City to mark as explored
+        :type city: City
+        """
+        self.explored.add(city)
+
+    def _is_explored(self, city:City, parent_node:Node | None = None) -> bool:
+        """
+        Default hook for checking if a city is explored or not. ID-DFS overrides this by checking the path.
+        :param city: City to check
+        :type city: City
+        :param parent_node: Parent node to check (Required by ID-DFS to match method signatures, it is unused otherwise).
+        :type parent_node: Node | None
+        :return: True or False
+        :rtype: bool
+        """
+        return city in self.explored
 
     @abstractmethod
     def _enqueue(self, node: Node) -> None:
