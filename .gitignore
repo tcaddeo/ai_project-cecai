@@ -210,3 +210,4 @@ __marimo__/
 .idea
 
 # DATA
+/scripts/map.html
