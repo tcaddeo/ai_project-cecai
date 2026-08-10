@@ -54,7 +54,7 @@ def _add_legend(folium_map: folium.Map) -> None:
         box-shadow: 0 2px 8px rgba(0,0,0,0.25);
     ">
         <b>Search process legend</b><br>
-        <span style="color: #1f77b4;">●</span> Map node / generated city<br>
+        <span style="color: #1f77b4;">●</span> Map node<br>
         <span style="color: orange;">●</span> Generated / discovered node<br>
         <span style="color: purple;">●</span> Expanded node<br>
         <span style="color: red;">●</span> Final path node<br>
@@ -111,19 +111,21 @@ def _add_streets(folium_map: folium.Map, map_data: Map) -> None:
 
 def _add_path(folium_map: folium.Map, path: list[City]) -> None:
     """Highlight the final path found by the search algorithm."""
-    if len(path) < 2:
+    if not path:
         return
 
     path_layer = folium.FeatureGroup(name="Final path", show=True)
-    path_coordinates = [[city.latitude, city.longitude] for city in path]
 
-    folium.PolyLine(
-        locations=path_coordinates,
-        tooltip="Final path: " + " → ".join(city.name for city in path),
-        weight=6,
-        opacity=0.9,
-        color="red",
-    ).add_to(path_layer)
+    if len(path) >= 2:
+        path_coordinates = [[city.latitude, city.longitude] for city in path]
+
+        folium.PolyLine(
+            locations=path_coordinates,
+            tooltip="Final path: " + " → ".join(city.name for city in path),
+            weight=6,
+            opacity=0.9,
+            color="red",
+        ).add_to(path_layer)
 
     for order, city in enumerate(path, start=1):
         folium.CircleMarker(
@@ -245,12 +247,15 @@ def visualize_map_graph(
     map_data: Map,
     output_path: Path,
     zoom_start: int = 6,
+    start_city: City | None = None,
+    goal_city: City | None = None,
 ) -> Path:
     """
     Create an interactive HTML map showing map nodes, streets and edge costs.
 
     This second version extends the base map with generated streets and fixed
-    labels for their weights.
+    labels for their weights. Start and goal cities are highlighted when
+    provided.
     """
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -264,7 +269,12 @@ def visualize_map_graph(
     )
 
     _add_streets(folium_map, map_data)
-    _add_city_markers(folium_map, map_data.cities)
+    _add_city_markers(
+        folium_map=folium_map,
+        cities=map_data.cities,
+        start_city=start_city,
+        goal_city=goal_city,
+    )
 
     folium.LayerControl(collapsed=False).add_to(folium_map)
     folium_map.save(str(output_path))

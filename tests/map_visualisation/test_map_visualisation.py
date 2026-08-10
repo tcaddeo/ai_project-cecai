@@ -87,8 +87,24 @@ class TestMapVisualisation:
         with open(output_path, "r", encoding="utf-8") as f:
             content = f.read()
 
-        assert "120.0 km" in content
-        assert "85.5 km" in content
+        assert content.count("120.0 km") == 1
+        assert content.count("85.5 km") == 1
+
+    def test_visualize_map_graph_highlights_start_and_goal(self, tmp_path):
+        """Test displaying the optional start and goal cities."""
+        output_path = tmp_path / "map_graph_with_start_and_goal.html"
+
+        visualize_map_graph(
+            map_data=self.map_data,
+            output_path=output_path,
+            start_city=self.city_a,
+            goal_city=self.city_c,
+        )
+
+        content = output_path.read_text(encoding="utf-8")
+
+        assert "Start: City_A" in content
+        assert "Goal: City_C" in content
 
     def test_visualize_search_process_creates_html_file(self, tmp_path):
         """
@@ -132,6 +148,22 @@ class TestMapVisualisation:
         assert "Generated / discovered nodes" in content
         assert "Expanded nodes" in content
         assert "Final path" in content
+
+    def test_visualize_search_process_handles_single_city_path(self, tmp_path):
+        """Test visualizing a path whose start and goal coincide."""
+        output_path = tmp_path / "single_city_path.html"
+
+        visualize_search_process(
+            map_data=self.map_data,
+            output_path=output_path,
+            path=[self.city_a],
+            start_city=self.city_a,
+            goal_city=self.city_a,
+        )
+
+        content = output_path.read_text(encoding="utf-8")
+
+        assert "Path step 1: City_A" in content
 
     def test_visualize_empty_map(self, tmp_path):
         """
