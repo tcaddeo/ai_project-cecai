@@ -20,6 +20,7 @@ from src.search_algorithms.a_star import AStarSearch
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAP_DIR = Path(os.path.join(BASE_DIR, 'data', 'FR', 'map'))
+VISUALISATION_DIR = Path(BASE_DIR) / "scripts" / "visualisations" # Directory containing the generated HTML visualisations.
 city_file = MAP_DIR / "cities.txt"
 streets_file = MAP_DIR / "streets.json"
 
@@ -42,14 +43,25 @@ for city in sorted_cities:
 starting_city_name = "Paris"
 destination_city_name = "Calais"
 
+
 # Searches the map to find the start and goal cities
 starting_city = next((c for c in france_map.cities if c.name == starting_city_name), None)
 destination_city = next((c for c in france_map.cities if c.name == destination_city_name), None)
 
+if starting_city is None:
+    raise ValueError(f"Starting city not found: {starting_city_name}")
 
-# Visualise the map
+if destination_city is None:
+    raise ValueError(f"Destination city not found: {destination_city_name}")
 
-# TODO: Insert map_visualization logic
+
+# Visualise the generated map
+map_output_path = visualize_map_graph(
+    map_data=france_map,
+    output_path=VISUALISATION_DIR / "france_map.html",
+)
+
+print(f"\n[+] Map visualisation saved to: {map_output_path.resolve()}")
 
 # ---- SEARCH ALGORITHMS ---- TODO: Refactor the code into functions
 print("\n\n")
@@ -60,10 +72,26 @@ print("\n\n")
 a_star_search = AStarSearch()
 a_star_solution = a_star_search.solve(france_map, starting_city, destination_city)
 print(f"[*] A* Solution - {starting_city_name} ---> {destination_city_name}")
-for idx, city in enumerate(a_star_solution):
-    print(f"[{idx}] {city.name}: ({city.latitude}, {city.longitude})")
+if a_star_solution is None:
+    print("[!] A* did not find a solution.")
+else:
+    for idx, city in enumerate(a_star_solution):
+        print(f"[{idx}] {city.name}: ({city.latitude}, {city.longitude})")
 print("\n\n")
 
+a_star_output_path = visualize_search_process(
+    map_data=france_map,
+    output_path=VISUALISATION_DIR / "a_star.html",
+    path=a_star_solution,
+    start_city=starting_city,
+    goal_city=destination_city,
+)
+
+print(
+    f"[+] A* visualisation saved to: "
+    f"{a_star_output_path.resolve()}"
+)
+print("\n\n")
 
 # [*] IterativeDeepening-DFS Algorithm
 id_dfs = IterativeDeepeningDFS(
@@ -71,18 +99,50 @@ id_dfs = IterativeDeepeningDFS(
 ) # The max_depth cannot be more than the number of cities in the map
 id_dfs_solution = id_dfs.solve(france_map, starting_city, destination_city)
 print(f"[*] Iterative-Deepening DFS Solution - {starting_city_name} ---> {destination_city_name}")
-for idx, city in enumerate(id_dfs_solution):
-    print(f"[{idx}] {city.name}: ({city.latitude}, {city.longitude})")
+if id_dfs_solution is None:
+    print("[!] ID DFS did not find a solution.")
+else:
+    for idx, city in enumerate(id_dfs_solution):
+        print(f"[{idx}] {city.name}: ({city.latitude}, {city.longitude})")
 print("\n\n")
 
+id_dfs_output_path = visualize_search_process(
+    map_data=france_map,
+    output_path=VISUALISATION_DIR / "id_dfs.html",
+    path=id_dfs_solution,
+    start_city=starting_city,
+    goal_city=destination_city,
+)
+
+print(
+    f"[+] ID-DFS visualisation saved to: "
+    f"{id_dfs_output_path.resolve()}"
+)
+print("\n\n")
 
 # [*] Bidirectional-BFS Algorithm
 bidirectional_bfs = BidirectionalBFS()
 bidirectional_bfs_solution = bidirectional_bfs.solve(france_map, starting_city, destination_city)
 print(f"[*] Bidirectional-BFS Solution - {starting_city_name} ---> {destination_city_name}")
-for idx, city in enumerate(bidirectional_bfs_solution):
-    print(f"[{idx}] {city.name}: ({city.latitude}, {city.longitude})")
+if bidirectional_bfs_solution is None:
+    print("[!] BIDIRECTIONAL BFS did not find a solution.")
+else:
+    for idx, city in enumerate(bidirectional_bfs_solution):
+        print(f"[{idx}] {city.name}: ({city.latitude}, {city.longitude})")
 print("\n\n")
 
+bidirectional_bfs_output_path = visualize_search_process(
+    map_data=france_map,
+    output_path=VISUALISATION_DIR / "bidirectional_bfs.html",
+    path=bidirectional_bfs_solution,
+    start_city=starting_city,
+    goal_city=destination_city,
+)
+
+print(
+    f"[+] Bidirectional BFS visualisation saved to: "
+    f"{bidirectional_bfs_output_path.resolve()}"
+)
+print("\n\n")
 
 # Metrics
