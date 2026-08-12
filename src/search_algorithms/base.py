@@ -12,15 +12,15 @@ class Node:
     parent: Optional['Node'] = None
     depth: int = 0
 
-    def get_path(self) -> list[City]:
+    def get_path(self) -> list['Node']:
         """Reconstruct the path from start to this node
         :return: a list of City objects
-        :rtype: list[City]
+        :rtype: list[Node]
         """
         path = []
         node = self
         while node is not None:
-            path.append(node.city)
+            path.append(node)
             node = node.parent
         return list(reversed(path))
 
@@ -29,7 +29,7 @@ class SearchAlgorithm(ABC):
     Template Method Pattern: Implements general tree search algorithm.
     Subclasses must implement _add_to_frontier() to define their search strategy.
     """
-    def solve(self, map: Map, start:City, goal:City) -> list[City] | None:
+    def solve(self, map: Map, start:City, goal:City) -> list[Node] | None:
         """Solves the search algorithm
         :param map: Map to search
         :type map: Map
@@ -37,12 +37,12 @@ class SearchAlgorithm(ABC):
         :type start: City
         :param goal: Goal city
         :type goal: City
-        :return: List of City objects
-        :rtype: list[City] | None
+        :return: List of Node objects
+        :rtype: list[Node] | None
         """
         return self._general_search_tree(map, start, goal)
 
-    def _general_search_tree(self, map:Map, start:City, goal:City) -> list[City] | None:
+    def _general_search_tree(self, map:Map, start:City, goal:City) -> list[Node] | None:
         """General tree search algorithm
         :param map: Map to search
         :type map: Map
@@ -50,8 +50,8 @@ class SearchAlgorithm(ABC):
         :type start: City
         :param goal: Goal city
         :type goal: City
-        :return: a list of City objects
-        :rtype: list[City] | None
+        :return: a list of Node objects
+        :rtype: list[Node] | None
         """
         self.frontier = [Node(city=start)]
         self.explored = set()  # Reset for each search
@@ -74,8 +74,13 @@ class SearchAlgorithm(ABC):
 
         return None
 
-    def solution(self, node:Node) -> list[City]:
-        """Returns the solution of the search algorithm for the given node."""
+    def solution(self, node:Node) -> list[Node]:
+        """Returns the solution of the search algorithm for the given node.
+        :param node: Final node
+        :type node: Node
+        :return: List of Node objects
+        :rtype: list[Node] | None
+        """
         return node.get_path()
 
     def _remove_first(self) -> Node:
