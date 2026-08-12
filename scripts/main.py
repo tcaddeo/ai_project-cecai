@@ -70,7 +70,11 @@ print("\n\n")
 
 # [*] A* Algorithm
 a_star_search = AStarSearch()
-a_star_solution = a_star_search.solve(france_map, starting_city, destination_city)
+a_star_solution = a_star_search.solve(france_map, starting_city, destination_city
+
+# TODO: Fix the script to accept the list of nodes instead of the list of cities
+# TODO: Fix the visualise_map_graph to accept path as list[Node] instead of list[City]
+
 print(f"[*] A* Solution - {starting_city_name} ---> {destination_city_name}")
 if a_star_solution is None:
     print("[!] A* did not find a solution.")
