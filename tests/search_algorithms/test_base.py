@@ -41,7 +41,7 @@ class TestNode:
         path = node.get_path()
 
         assert len(path) == 1
-        assert path[0] == city
+        assert path[0].city == city
 
     def test_get_path_two_nodes(self):
         """Test get_path with two nodes"""
@@ -54,8 +54,8 @@ class TestNode:
         path = node2.get_path()
 
         assert len(path) == 2
-        assert path[0] == city1
-        assert path[1] == city2
+        assert path[0].city == city1
+        assert path[1].city == city2
 
     def test_get_path_multiple_nodes(self):
         """Test get_path with multiple nodes"""
@@ -70,7 +70,7 @@ class TestNode:
         path = node3.get_path()
 
         assert len(path) == 3
-        assert path == [city1, city2, city3]
+        assert [node.city for node in path] == [city1, city2, city3]
 
     def test_get_path_proper_reversal(self):
         """Test that get_path properly reverses the chain"""
@@ -83,7 +83,7 @@ class TestNode:
 
         path = node.get_path()
 
-        assert path == cities
+        assert [node.city for node in path] == cities
 
 
 class TestSearchAlgorithmAbstract:
@@ -121,7 +121,7 @@ class TestSearchAlgorithmSolve:
 
         path = algo.solve(map_obj, start, goal)
 
-        assert path == [start]
+        assert [node.city for node in path] == [start]
 
     def test_solve_direct_path(self):
         """Test finding a direct path between two cities"""
@@ -133,7 +133,7 @@ class TestSearchAlgorithmSolve:
 
         path = algo.solve(map_obj, city1, city2)
 
-        assert path == [city1, city2]
+        assert [node.city for node in path] == [city1, city2]
 
     def test_solve_multi_hop_path(self):
         """Test finding a path with multiple hops"""
@@ -150,7 +150,7 @@ class TestSearchAlgorithmSolve:
 
         path = algo.solve(map_obj, city1, city3)
 
-        assert path == [city1, city2, city3]
+        assert [node.city for node in path] == [city1, city2, city3]
 
     def test_solve_no_path_exists(self):
         """Test when no path exists to goal"""
@@ -179,7 +179,7 @@ class TestSearchAlgorithmSolve:
 
         path = algo.solve(map_obj, city1, city2)
 
-        assert path == [city1, city2]
+        assert [node.city for node in path] == [city1, city2]
 
     def test_solve_with_cycle(self):
         """Test that algorithm handles cycles correctly"""
@@ -198,7 +198,7 @@ class TestSearchAlgorithmSolve:
 
         path = algo.solve(map_obj, city1, city3)
 
-        assert path == [city1, city2, city3]
+        assert [node.city for node in path] == [city1, city2, city3]
 
     def test_solve_empty_streets(self):
         """Test with cities but no streets"""
@@ -231,8 +231,8 @@ class TestSearchAlgorithmSolve:
         path = algo.solve(map_obj, city1, city4)
 
         assert path is not None
-        assert path[0] == city1
-        assert path[-1] == city4
+        assert path[0].city == city1
+        assert path[-1].city == city4
 
     def test_solve_multiple_calls_resets_state(self):
         """Test that calling solve twice doesn't interfere"""
@@ -246,11 +246,11 @@ class TestSearchAlgorithmSolve:
 
         # First search
         path1 = algo.solve(map_obj, city1, city2)
-        assert path1 == [city1, city2]
+        assert [node.city for node in path1] == [city1, city2]
 
         # Second search on same instance
         path2 = algo.solve(map_obj, city1, city3)
-        assert path2 == [city1, city2, city3]
+        assert [node.city for node in path2] == [city1, city2, city3]
 
 
 class TestChooseFromFrontier:
@@ -271,7 +271,7 @@ class TestChooseFromFrontier:
         # Should find city2 (added first to frontier)
         path = algo.solve(map_obj, city1, city2)
 
-        assert path == [city1, city2]
+        assert [node.city for node in path] == [city1, city2]
 
 
 class TestEnqueue:
@@ -294,7 +294,7 @@ class TestEnqueue:
         # Should successfully expand and add to frontier
         path = algo.solve(map_obj, city1, city3)
 
-        assert path == [city1, city2, city3]
+        assert [node.city for node in path] == [city1, city2, city3]
 
 
 class TestExploredSet:
@@ -316,7 +316,7 @@ class TestExploredSet:
         # Should terminate without infinite loop
         path = algo.solve(map_obj, city1, city2)
 
-        assert path == [city1, city2]
+        assert [node.city for node in path] == [city1, city2]
 
     def test_explored_set_marks_expanded_nodes(self):
         """Test that nodes are marked as explored after expansion"""
@@ -334,14 +334,14 @@ class TestExploredSet:
         # Should find direct path to city3, not via city2
         path = algo.solve(map_obj, city1, city3)
 
-        assert path == [city1, city3]
+        assert [node.city for node in path] == [city1, city3]
 
 
 class TestReturnTypes:
     """Test return types and values"""
 
-    def test_solve_returns_list_of_cities(self):
-        """Test that solve returns a list of City objects"""
+    def test_solve_returns_list_of_nodes(self):
+        """Test that solve returns a list of Node objects"""
         city1 = City("Paris", 48.0, 2.0, 0)
         city2 = City("Lyon", 45.0, 4.0, 1)
 
@@ -352,7 +352,7 @@ class TestReturnTypes:
         path = algo.solve(map_obj, city1, city2)
 
         assert isinstance(path, list)
-        assert all(isinstance(city, City) for city in path)
+        assert all(isinstance(node, Node) for node in path)
 
     def test_solve_returns_none_when_no_path(self):
         """Test that solve returns None when no path exists"""
@@ -366,15 +366,15 @@ class TestReturnTypes:
 
         assert path is None
 
-    def test_get_path_returns_list_of_cities(self):
-        """Test that get_path returns a list of City objects"""
+    def test_get_path_returns_list_of_nodes(self):
+        """Test that get_path returns a list of Node objects"""
         city = City("Paris", 48.0, 2.0, 0)
         node = Node(city=city)
 
         path = node.get_path()
 
         assert isinstance(path, list)
-        assert all(isinstance(c, City) for c in path)
+        assert all(isinstance(n, Node) for n in path)
 
 
 class TestAbstractMethods:
@@ -404,7 +404,7 @@ class TestEdgeCases:
 
         path = algo.solve(map_obj, city, city)
 
-        assert path == [city]
+        assert [node.city for node in path] == [city]
 
     def test_large_path(self):
         """Test finding a path in a long chain"""
@@ -419,7 +419,7 @@ class TestEdgeCases:
 
         path = algo.solve(map_obj, cities[0], cities[9])
 
-        assert path == cities
+        assert [node.city for node in path] == cities
 
     def test_complex_graph(self):
         """Test with a more complex graph structure"""
@@ -438,8 +438,8 @@ class TestEdgeCases:
         path = algo.solve(map_obj, cities[0], cities[4])
 
         assert path is not None
-        assert path[0] == cities[0]
-        assert path[-1] == cities[4]
+        assert path[0].city == cities[0]
+        assert path[-1].city == cities[4]
 
 class TestExploredHooks:
     """Unit tests for _mark_explored and _is_explored hooks in SearchAlgorithm base class."""

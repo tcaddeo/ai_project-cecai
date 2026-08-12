@@ -97,7 +97,7 @@ class AStarSearch(SearchAlgorithm):
         map: Map,
         start: City,
         goal: City,
-    ) -> list[City] | None:
+    ) -> list[Node] | None:
         """
         Find a minimum-cost path from start to goal.
 
@@ -112,7 +112,7 @@ class AStarSearch(SearchAlgorithm):
         :param goal: Goal city.
         :type goal: City
         :return: Minimum-cost path if one is found, otherwise None.
-        :rtype: list[City] | None
+        :rtype: list[Node] | None
         """
         self.frontier = []
 

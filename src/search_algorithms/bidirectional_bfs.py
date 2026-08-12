@@ -32,7 +32,7 @@ class BidirectionalBFS(SearchAlgorithm):
         map: Map,
         start: City,
         goal: City,
-    ) -> list[City] | None:
+    ) -> list[Node] | None:
         """
         Find a minimum-depth path from start to goal.
 
@@ -48,7 +48,7 @@ class BidirectionalBFS(SearchAlgorithm):
         :param goal: Goal city.
         :type goal: City
         :return: Minimum-depth path if one is found, otherwise None.
-        :rtype: list[City] | None
+        :rtype: list[Node] | None
         """
         # Reset the inherited frontier before validating a new search.
         self.frontier = []
@@ -57,7 +57,7 @@ class BidirectionalBFS(SearchAlgorithm):
             return None
 
         if start == goal:
-            return [start]
+            return [Node(city=start)]
 
         forward_start = Node(city=start)
         backward_start = Node(city=goal)
@@ -184,7 +184,7 @@ class BidirectionalBFS(SearchAlgorithm):
         self,
         forward_node: Node,
         backward_node: Node,
-    ) -> list[City]:
+    ) -> list[Node]:
         """
         Join the two partial paths at their common meeting city.
 
@@ -193,7 +193,7 @@ class BidirectionalBFS(SearchAlgorithm):
         :param backward_node: Meeting node reached backwards from the goal.
         :type backward_node: Node
         :return: Complete path from the starting city to the goal.
-        :rtype: list[City]
+        :rtype: list[Node]
         """
         forward_path = self.solution(forward_node)
         backward_path = list(reversed(self.solution(backward_node)))
