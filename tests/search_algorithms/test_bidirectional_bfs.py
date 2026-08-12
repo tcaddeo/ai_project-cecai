@@ -71,7 +71,7 @@ class TestJoinPaths:
 
         path = algorithm._join_paths(forward_node, backward_node)
 
-        assert path == [city_a, city_b, city_c]
+        assert [node.city for node in path] == [city_a, city_b, city_c]
 
 
 class TestExpandLevel:
@@ -110,7 +110,7 @@ class TestBidirectionalBFSSolve:
 
         path = algorithm.solve(map_data, start, start)
 
-        assert path == [start]
+        assert [node.city for node in path] == [start]
 
     def test_solve_direct_path(self):
         """Test finding a direct path between two cities."""
@@ -124,7 +124,7 @@ class TestBidirectionalBFSSolve:
 
         path = algorithm.solve(map_data, city_a, city_b)
 
-        assert path == [city_a, city_b]
+        assert [node.city for node in path] == [city_a, city_b]
 
     def test_solve_multi_hop_path(self):
         """Test joining searches across a path containing several streets."""
@@ -138,7 +138,7 @@ class TestBidirectionalBFSSolve:
 
         path = algorithm.solve(map_data, cities[0], cities[4])
 
-        assert path == cities
+        assert [node.city for node in path] == cities
 
     def test_solve_returns_none_when_no_path_exists(self):
         """Test returning None when start and goal are disconnected."""
@@ -186,7 +186,7 @@ class TestBidirectionalBFSSolve:
 
         path = algorithm.solve(map_data, city_a, city_c)
 
-        assert path == [city_a, city_b, city_c]
+        assert [node.city for node in path] == [city_a, city_b, city_c]
 
     def test_solve_directed_path_uses_incoming_edges_from_goal(self):
         """Test bidirectional search on a graph with directed streets."""
@@ -206,7 +206,7 @@ class TestBidirectionalBFSSolve:
 
         path = algorithm.solve(map_data, city_a, city_d)
 
-        assert path == [city_a, city_b, city_c, city_d]
+        assert [node.city for node in path] == [city_a, city_b, city_c, city_d]
 
     def test_solve_multiple_calls_reset_frontier(self):
         """Test that consecutive searches do not share frontier state."""
@@ -225,8 +225,8 @@ class TestBidirectionalBFSSolve:
         first_path = algorithm.solve(map_data, city_a, city_b)
         second_path = algorithm.solve(map_data, city_a, city_c)
 
-        assert first_path == [city_a, city_b]
-        assert second_path == [city_a, city_b, city_c]
+        assert [node.city for node in first_path] == [city_a, city_b]
+        assert [node.city for node in second_path] == [city_a, city_b, city_c]
 
 
 class TestBidirectionalBFSOptimality:
@@ -248,5 +248,5 @@ class TestBidirectionalBFSOptimality:
 
         path = algorithm.solve(map_data, city_a, city_c)
 
-        assert path == [city_a, city_c]
+        assert [node.city for node in path] == [city_a, city_c]
         assert len(path) == 2

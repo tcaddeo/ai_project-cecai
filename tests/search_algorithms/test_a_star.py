@@ -105,7 +105,7 @@ class TestAStarSolve:
 
         path = algorithm.solve(map_data, start, start)
 
-        assert path == [start]
+        assert [node.city for node in path] == [start]
 
     def test_solve_direct_path(self):
         """Test finding a direct path between two cities."""
@@ -119,7 +119,7 @@ class TestAStarSolve:
 
         path = algorithm.solve(map_data, city_a, city_b)
 
-        assert path == [city_a, city_b]
+        assert [node.city for node in path] == [city_a, city_b]
 
     def test_solve_multi_hop_path(self):
         """Test finding a path containing multiple streets."""
@@ -137,7 +137,7 @@ class TestAStarSolve:
 
         path = algorithm.solve(map_data, city_a, city_c)
 
-        assert path == [city_a, city_b, city_c]
+        assert [node.city for node in path] == [city_a, city_b, city_c]
 
     def test_solve_returns_none_when_no_path_exists(self):
         """Test returning None when the goal is disconnected."""
@@ -184,7 +184,7 @@ class TestAStarSolve:
 
         path = algorithm.solve(map_data, city_a, city_c)
 
-        assert path == [city_a, city_b, city_c]
+        assert [node.city for node in path] == [city_a, city_b, city_c]
 
     def test_solve_multiple_calls_reset_state(self):
         """Test that consecutive searches do not share frontier state."""
@@ -203,8 +203,8 @@ class TestAStarSolve:
         first_path = algorithm.solve(map_data, city_a, city_b)
         second_path = algorithm.solve(map_data, city_a, city_c)
 
-        assert first_path == [city_a, city_b]
-        assert second_path == [city_a, city_b, city_c]
+        assert [node.city for node in first_path] == [city_a, city_b]
+        assert [node.city for node in second_path] == [city_a, city_b, city_c]
 
 
 class TestAStarOptimality:
@@ -227,7 +227,7 @@ class TestAStarOptimality:
 
         path = algorithm.solve(map_data, city_a, city_b)
 
-        assert path == [city_a, city_c, city_b]
+        assert [node.city for node in path] == [city_a, city_c, city_b]
 
     def test_solve_reopens_city_when_better_path_is_found(self):
         """Test reopening an expanded city after finding a cheaper path."""
@@ -254,7 +254,7 @@ class TestAStarOptimality:
 
         path = algorithm.solve(map_data, start, goal)
 
-        assert path == [start, city_b, city_a, goal]
+        assert [node.city for node in path] == [start, city_b, city_a, goal]
 
     def test_solve_skips_obsolete_frontier_entries(self):
         """Test that an old, more expensive node is not expanded again."""
@@ -307,7 +307,7 @@ class TestAStarOptimality:
 
         path = algorithm.solve(map_data, city_a, city_c)
 
-        assert path == [city_a, city_b, city_c]
+        assert [node.city for node in path] == [city_a, city_b, city_c]
 
 
 class TestFindCityByName:

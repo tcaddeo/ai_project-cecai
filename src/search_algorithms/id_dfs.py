@@ -25,7 +25,7 @@ class IterativeDeepeningDFS(SearchAlgorithm):
         if node.depth <= self.current_depth_limit:
             self.frontier.insert(0, node) # The depth limit is checked in the depth_limited_search method
 
-    def solve(self, map:Map, start:City, goal:City) -> list[City] | None:
+    def solve(self, map:Map, start:City, goal:City) -> list[Node] | None:
         """
         In this algorithm, the solve method has to be overridden w.r.t. the general search tree algorithm,
         because it is unfeasible to implement ID-DFS without introducing the depth-limited-search algorithm.
@@ -36,7 +36,7 @@ class IterativeDeepeningDFS(SearchAlgorithm):
         :param goal: Goal city
         :type goal: City
         :return: Solution path if found, else None
-        :rtype: list[City] | None
+        :rtype: list[Node] | None
         """
         for limit in range(0, self.max_depth + 1):
             self.current_depth_limit = limit

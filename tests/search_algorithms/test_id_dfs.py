@@ -78,7 +78,7 @@ class TestIterativeDeepeningDFSSolve:
 
         path = algo.solve(map_obj, start, start)
 
-        assert path == [start]
+        assert [node.city for node in path] == [start]
 
     def test_solve_direct_path(self):
         """Test finding a direct path within max depth"""
@@ -90,7 +90,7 @@ class TestIterativeDeepeningDFSSolve:
 
         path = algo.solve(map_obj, city1, city2)
 
-        assert path == [city1, city2]
+        assert [node.city for node in path] == [city1, city2]
 
     def test_solve_multi_hop_path(self):
         """Test finding a multi-hop path when depth limit is sufficient"""
@@ -107,7 +107,7 @@ class TestIterativeDeepeningDFSSolve:
 
         path = algo.solve(map_obj, city1, city3)
 
-        assert path == [city1, city2, city3]
+        assert [node.city for node in path] == [city1, city2, city3]
 
     def test_solve_exceeds_max_depth(self):
         """Test returning None when goal exists but requires greater depth than max_depth"""
@@ -170,7 +170,7 @@ class TestIterativeDeepeningDFSSolve:
 
         path = algo.solve(map_obj, city1, city3)
 
-        assert path == [city1, city2, city3]
+        assert [node.city for node in path] == [city1, city2, city3]
 
 class TestIterativeDeepeningDFSOptimality:
     """Test cases verifying ID-DFS properties (e.g., finding shallower solutions first)"""
@@ -199,5 +199,5 @@ class TestIterativeDeepeningDFSOptimality:
         path = algo.solve(map_obj, city_a, city_c)
 
         # Must return the 1-hop path [A, C], NOT [A, B, C]
-        assert path == [city_a, city_c]
+        assert [node.city for node in path] == [city_a, city_c]
         assert len(path) == 2
