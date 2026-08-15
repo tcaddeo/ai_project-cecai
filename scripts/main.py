@@ -9,12 +9,23 @@ Algorithms executed:
 import os
 from pathlib import Path
 
-from src.map_generation.models import Map
-
+from src.map_generation.models import City, Map
 from src.map_visualisation.map_visualisation import visualize_map_graph, visualize_search_process
+from src.search_algorithms.base import Node
 from src.search_algorithms.id_dfs import IterativeDeepeningDFS
 from src.search_algorithms.bidirectional_bfs import BidirectionalBFS
 from src.search_algorithms.a_star import AStarSearch
+
+
+def nodes_to_cities(
+    nodes: list[Node] | None,
+) -> list[City] | None:
+    """Extract the ordered cities from a search solution."""
+    if nodes is None:
+        return None
+
+    return [node.city for node in nodes]
+
 
 # Map Loading
 
@@ -70,23 +81,21 @@ print("\n\n")
 
 # [*] A* Algorithm
 a_star_search = AStarSearch()
-a_star_solution = a_star_search.solve(france_map, starting_city, destination_city
-
-# TODO: Fix the script to accept the list of nodes instead of the list of cities
-# TODO: Fix the visualise_map_graph to accept path as list[Node] instead of list[City]
+a_star_solution = a_star_search.solve(france_map, starting_city, destination_city)
+a_star_path = nodes_to_cities(a_star_solution)
 
 print(f"[*] A* Solution - {starting_city_name} ---> {destination_city_name}")
-if a_star_solution is None:
+if a_star_path is None:
     print("[!] A* did not find a solution.")
 else:
-    for idx, city in enumerate(a_star_solution):
+    for idx, city in enumerate(a_star_path):
         print(f"[{idx}] {city.name}: ({city.latitude}, {city.longitude})")
 print("\n\n")
 
 a_star_output_path = visualize_search_process(
     map_data=france_map,
     output_path=VISUALISATION_DIR / "a_star.html",
-    path=a_star_solution,
+    path=a_star_path,
     start_city=starting_city,
     goal_city=destination_city,
 )
@@ -102,18 +111,19 @@ id_dfs = IterativeDeepeningDFS(
     max_depth=len(france_map.cities)-1
 ) # The max_depth cannot be more than the number of cities in the map
 id_dfs_solution = id_dfs.solve(france_map, starting_city, destination_city)
+id_dfs_path = nodes_to_cities(id_dfs_solution)
 print(f"[*] Iterative-Deepening DFS Solution - {starting_city_name} ---> {destination_city_name}")
-if id_dfs_solution is None:
+if id_dfs_path is None:
     print("[!] ID DFS did not find a solution.")
 else:
-    for idx, city in enumerate(id_dfs_solution):
+    for idx, city in enumerate(id_dfs_path):
         print(f"[{idx}] {city.name}: ({city.latitude}, {city.longitude})")
 print("\n\n")
 
 id_dfs_output_path = visualize_search_process(
     map_data=france_map,
     output_path=VISUALISATION_DIR / "id_dfs.html",
-    path=id_dfs_solution,
+    path=id_dfs_path,
     start_city=starting_city,
     goal_city=destination_city,
 )
@@ -127,18 +137,19 @@ print("\n\n")
 # [*] Bidirectional-BFS Algorithm
 bidirectional_bfs = BidirectionalBFS()
 bidirectional_bfs_solution = bidirectional_bfs.solve(france_map, starting_city, destination_city)
+bidirectional_bfs_path = nodes_to_cities(bidirectional_bfs_solution)
 print(f"[*] Bidirectional-BFS Solution - {starting_city_name} ---> {destination_city_name}")
-if bidirectional_bfs_solution is None:
+if bidirectional_bfs_path is None:
     print("[!] BIDIRECTIONAL BFS did not find a solution.")
 else:
-    for idx, city in enumerate(bidirectional_bfs_solution):
+    for idx, city in enumerate(bidirectional_bfs_path):
         print(f"[{idx}] {city.name}: ({city.latitude}, {city.longitude})")
 print("\n\n")
 
 bidirectional_bfs_output_path = visualize_search_process(
     map_data=france_map,
     output_path=VISUALISATION_DIR / "bidirectional_bfs.html",
-    path=bidirectional_bfs_solution,
+    path=bidirectional_bfs_path,
     start_city=starting_city,
     goal_city=destination_city,
 )
