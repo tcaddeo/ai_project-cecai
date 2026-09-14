@@ -347,9 +347,10 @@ class TestLoadCities:
         with pytest.raises(FileNotFoundError, match="Map data file not found"):
             self.test_map._load_cities(non_existent_path)
 
+
     def test_load_cities_valid_cities(self):
         """Test loading cities with valid cities structure."""
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.txt', delete=False) as f:
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.txt', delete=False, encoding='utf-8') as f:
             for city in self.cities:
                 f.write(f"{city.name},{city.latitude},{city.longitude}\n")
             temp_file = Path(f.name)
@@ -364,7 +365,7 @@ class TestLoadCities:
 
     def test_load_valid_cities_invalid_cities(self):
         """Test loading valid cities with also invalid cities."""
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.txt', delete=False) as f:
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.txt', delete=False, encoding='utf-8') as f:
             f.write("Invalid City Line, not_a_number")  # Invalid line
             for city in self.cities:
                 f.write(f"{city.name},{city.latitude},{city.longitude}\n")
@@ -385,7 +386,7 @@ class TestLoadMap:
         Set up mock data for testing load map methods.
         """
         self.cities = [City("City_1", 0.0, 0.0, 0), City("City_2", 0.0, 0.0, 1)]
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.txt', delete=False) as city_file:
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.txt', delete=False, encoding='utf-8') as city_file:
             for city in self.cities:
                 city_file.write(f"{city.name},{city.latitude},{city.longitude}\n")
             self.city_temp_file = Path(city_file.name)
@@ -412,11 +413,18 @@ class TestLoadMap:
             assert city == self.cities[i]
         assert self.test_map.streets[self.cities[0]][self.cities[1]] == 25.0
 
+    def test_load_map_cities_only(self):
+        """Test loading map with only cities (street_data is None)."""
+        self.test_map.load_map(self.city_temp_file, None)
+        assert len(self.test_map.cities) == len(self.cities)
+        assert self.test_map.streets == {}
+
+
     def test_load_map_invalid_cities(self, capsys):
         """
         Test loading valid map with some invalid cities.
         """
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.txt', delete=False) as f:
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.txt', delete=False, encoding='utf-8') as f:
             f.write("Invalid City Line, not_a_number\n")  # Invalid line
             for city in self.cities:
                 f.write(f"{city.name},{city.latitude},{city.longitude}\n")
