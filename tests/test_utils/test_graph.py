@@ -98,7 +98,7 @@ class TestGraphUtils:
         with pytest.raises(ValueError, match="Target average must be at least 1."):
             generate_node_degrees(5, 0, 1)
 
-        with pytest.raises(ValueError, match="Target average minus allowed deviation must be at least 1."):
+        with pytest.raises(ValueError, match="Minimum degree .* must be at least 2"):
             generate_node_degrees(5, 1, 1)
 
         with pytest.raises(ValueError, match="Target average plus allowed deviation must be less than the number of nodes minus 1, as a node cannot have more connections than the total number of other nodes in the graph."):
