@@ -32,8 +32,8 @@ def generate_node_degrees(number_of_nodes: int, target_avg: int, allowed_deviati
         raise ValueError("Allowed deviation must be non-negative.")
     if target_avg < 1:
         raise ValueError("Target average must be at least 1.")
-    if target_avg - allowed_deviation < 1:
-        raise ValueError("Target average minus allowed deviation must be at least 1.")
+    if target_avg - allowed_deviation < 2:
+        raise ValueError("Minimum degree (target average minus allowed deviation) must be at least 2 to guarantee a connected spanning tree can be built.")
     if target_avg + allowed_deviation > number_of_nodes - 1:
         raise ValueError("Target average plus allowed deviation must be less than the number of nodes minus 1, as a node cannot have more connections than the total number of other nodes in the graph.")
 

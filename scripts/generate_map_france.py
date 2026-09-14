@@ -28,7 +28,8 @@ DATA_DIR = Path(__file__).parent.parent / "data"
 # Parameters
 max_rows = 1000
 grid_size = 10  # 10x10 = 100 total scattered cities
-average_connections = 3  # Average number of streets per city
+average_connections = 4  # Average number of streets per city
+maximum_deviation = 2  # Ensures minimum degree of 2
 
 if __name__ == "__main__":
     # Validate that GeoNames username is set
@@ -77,7 +78,8 @@ if __name__ == "__main__":
     print(f"\nStep 4: Generating streets for scattered cities...")
     streets = generate_streets(
         cities=scattered_map_obj.cities,
-        average_connection_per_city=average_connections
+        average_connection_per_city=average_connections,
+        maximum_deviation=maximum_deviation
     )
 
     # Step 5: Save streets to file
