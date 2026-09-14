@@ -40,66 +40,98 @@ def _create_city(name:str, latitude:float, longitude:float, index:int) -> City:
 def generate_streets(
         cities: list[City],
         average_connection_per_city: int,
-        maximum_deviation:int = 2,
+        maximum_deviation: int = 2,
 ) -> dict[City, dict[City, float]]:
     """
     Generate the streets of the map based on the cities and their coordinates.
     The distance between two cities is calculated using the Haversine formula, plus a random 10-40% of the distance.
-    :param map_data: Map object containing the cities and streets data.
-    :type map_data: Map
+    :param cities: List of City objects representing nodes in the network.
+    :type cities: list[City]
     :param average_connection_per_city: The average number of connections (streets) per city.
     :type average_connection_per_city: int
     :param maximum_deviation: The maximum deviation from the average number of connections per city.
     :type maximum_deviation: int
     :return: A dictionary representing the streets of the map, where each key is a City object and its value is another dictionary mapping neighboring City objects to their distances.
     :rtype: dict[City, dict[City, float]]
-    :raises ValueError: If the cities in the map data are not loaded, as cities must be loaded before generating streets.
-    :raises ValueError: If there are less than 2 cities in the map data, as at least two cities are required to generate streets between them.
+    :raises ValueError: If cities is None or contains fewer than 2 cities.
+    :raises ValueError: If the degree sequence cannot support a connected graph.
     """
     if cities is None:
         raise ValueError("Cities must be loaded before generating streets.")
     if len(cities) < 2:
         raise ValueError("At least two cities are required to generate streets.")
 
-    # Pre-initialize all cities in streets dict (fixes KeyError)
     streets = {city: {} for city in cities}
+    degrees = generate_node_degrees(len(cities), average_connection_per_city, maximum_deviation)
 
-    # Get target degrees for each city (fixes parameter incoherence)
-    degrees = generate_node_degrees(len(cities), average_connection_per_city,
-                                    maximum_deviation)
+    if any(degree < 1 for degree in degrees):
+        raise ValueError("Each city must have at least one connection to build a connected graph.")
+    if int(sum(degrees)) < 2 * (len(cities) - 1):
+        raise ValueError("The generated degree budget is too small to build a connected graph.")
 
-    candidate_cities = {}
+    def straightline(a: City, b: City) -> float:
+        return haversine_distance(a.latitude, a.longitude, b.latitude, b.longitude)
 
-    # Pre-compute valid candidates and sort them based on distance
-    for city in cities:
-        candidate_cities[city] = sorted(
+    candidate_cities = {
+        city: sorted(
             [other_city for other_city in cities if other_city != city],
-            key=lambda other_city: haversine_distance(city.latitude, city.longitude, other_city.latitude, other_city.longitude)
+            key=lambda other_city: straightline(city, other_city)
         )
+        for city in cities
+    }
 
+    remaining = {city: int(degrees[city.index]) for city in cities}
 
-    for city in streets:
+    # 1. Force connectivity first with a spanning tree.
+    connected = {cities[0]}
+    disconnected = set(cities[1:])
 
-        while len(streets[city]) < degrees[city.index] and candidate_cities[city]:
+    while disconnected:
+        best_edge = None
+        best_distance = None
 
-            # Inside your generate_streets loop
-            mu = 1
-            sigma = 1.5  # Adjust this: lower = more local, higher = more "jumps"
+        for city in connected:
+            if remaining[city] == 0:
+                continue
 
-            idx = int(abs(gauss(mu, sigma)))
+            for other_city in candidate_cities[city]:
+                if other_city not in disconnected:
+                    continue
 
-            # 2. Safety clamp to ensure it's within current candidate list bounds
-            idx = min(idx, len(candidate_cities[city]) - 1)
+                distance = straightline(city, other_city)
+                if best_distance is None or distance < best_distance:
+                    best_edge = (city, other_city)
+                    best_distance = distance
+                break
 
-            # 3. Pull the candidate
-            other_city = candidate_cities[city][idx]
+        if best_edge is None:
+            raise ValueError("Could not build a connected graph with the generated degree sequence.")
 
-            if len(streets[other_city]) >= degrees[other_city.index]:
-                candidate_cities[city].pop(idx) # Remove from valid candidates
-                continue  # Skip, target city full
+        city, other_city = best_edge
+        _connect_cities(streets, city, other_city)
+        remaining[city] -= 1
+        remaining[other_city] -= 1
+        connected.add(other_city)
+        disconnected.remove(other_city)
+
+    # 2. Fill remaining degree budget while preserving spatial locality.
+    for city in cities:
+        while remaining[city] > 0:
+            valid_candidates = [
+                other_city
+                for other_city in candidate_cities[city]
+                if remaining[other_city] > 0 and other_city not in streets[city]
+            ]
+
+            if not valid_candidates:
+                break
+
+            idx = min(int(abs(gauss(1, 1.5))), len(valid_candidates) - 1)
+            other_city = valid_candidates[idx]
 
             _connect_cities(streets, city, other_city)
-            candidate_cities[city].pop(idx)  # Remove after successful connection
+            remaining[city] -= 1
+            remaining[other_city] -= 1
 
     return streets
 

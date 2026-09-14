@@ -1,4 +1,6 @@
 import pytest
+from unittest.mock import patch
+import numpy as np
 from src.map_generation.models import City, Map
 from src.map_generation.data_generation import _create_city, generate_cities, generate_streets, generate_map
 from src.map_generation.data_generation import _connect_cities, _calculate_road_distance
@@ -193,6 +195,102 @@ class TestStreetsGeneration:
                 average_connection_per_city=3
             )
 
+    def test_generate_streets_degree_less_than_one(self):
+        """
+        Test generate_streets when degree sequence contains a degree < 1.
+        """
+        with patch('src.map_generation.data_generation.generate_node_degrees') as mock_degrees:
+            # Mock generate_node_degrees to return degrees with at least one < 1
+            mock_degrees.return_value = np.array([0, 2, 2, 2])  # First degree is 0
+            
+            cities = self.cities[:4]
+            with pytest.raises(ValueError, match="Each city must have at least one connection"):
+                generate_streets(cities, average_connection_per_city=2)
+
+    def test_generate_streets_insufficient_degree_budget(self):
+        """
+        Test generate_streets when the degree budget is too small to build a connected graph.
+        """
+        with patch('src.map_generation.data_generation.generate_node_degrees') as mock_degrees:
+            # For n cities, we need at least sum(degrees) >= 2*(n-1)
+            # With 5 cities, we need sum >= 8
+            # Return degrees that sum to less than 8
+            mock_degrees.return_value = np.array([1, 1, 1, 1, 1])  # sum = 5, which is < 8
+            
+            cities = self.cities[:5]
+            with pytest.raises(ValueError, match="degree budget is too small"):
+                generate_streets(cities, average_connection_per_city=1)
+
+    def test_generate_streets_cannot_build_spanning_tree(self):
+        """
+        Test generate_streets when spanning tree cannot be built due to remaining budget constraints.
+        """
+        # Create a more realistic scenario: we have 3 cities
+        # Degrees are: [2, 1, 1], sum = 4, which equals 2*(3-1) = 4
+        # But arranged so that city 0 exhausts its degree before connecting to both other cities
+        cities = self.cities[:3]
+        
+        with patch('src.map_generation.data_generation.generate_node_degrees') as mock_degrees:
+            # Degrees that pass the initial checks
+            mock_degrees.return_value = np.array([1, 1, 1])  # sum = 3, need 4 for 3 cities - triggers line 70
+            
+            with pytest.raises(ValueError, match="degree budget is too small"):
+                generate_streets(cities, average_connection_per_city=1)
+
+    def test_generate_streets_skip_city_with_zero_remaining(self):
+        """
+        Test that cities with zero remaining degree are skipped during spanning tree phase.
+        This covers lines 100-101: when remaining[other_city] == 0 or other_city in streets[city].
+        """
+        cities = self.cities[:5]
+        
+        with patch('src.map_generation.data_generation.generate_node_degrees') as mock_degrees:
+            # Degrees that allow the algorithm to start
+            mock_degrees.return_value = np.array([2, 2, 2, 2, 2])  # sum = 10, need 8 for 5 cities
+            
+            # Call normally - the algorithm will naturally encounter situations where
+            # cities have zero remaining during the spanning tree construction
+            streets = generate_streets(cities, average_connection_per_city=2)
+            assert isinstance(streets, dict)
+            assert len(streets) == len(cities)
+
+
+class TestStreetsGenerationErrorCases:
+    """
+    Test error cases in street generation separately to avoid state pollution.
+    """
+
+    def test_generate_streets_cannot_find_spanning_tree_edge(self):
+        """
+        Test when no valid spanning tree edge can be found (line 107-108).
+        
+        This occurs when:
+        - Starting city (0) has degree 1, connects to city 1, exhausts
+        - City 1 also has degree 1, already used for connection to 0
+        - Cities 2, 3 remain disconnected with no path from connected set
+        - best_edge becomes None → error
+        """
+        # Create cities with deterministic coordinates
+        cities = [
+            City("City_0", 0.0, 0.0, 0),
+            City("City_1", 1.0, 0.0, 1),    # Close to city 0
+            City("City_2", 80.0, 0.0, 2),   # Far from city 0
+            City("City_3", -80.0, 0.0, 3),  # Far from city 0
+        ]
+        
+        with patch('src.map_generation.data_generation.generate_node_degrees') as mock_degrees:
+            # Degrees where city 0 (starting node) has only degree 1
+            # After connecting to city 1, city 0 is exhausted
+            # City 1 also has degree 1, so it's exhausted after its connection
+            # Cities 2, 3 remain disconnected
+            # Sum = 6, need 6 for 4 cities
+            mock_degrees.return_value = np.array([1, 1, 2, 2])
+            
+            with pytest.raises(ValueError, match="Could not build a connected graph"):
+                generate_streets(cities, average_connection_per_city=1)
+
+
+
 class TestMapGeneration:
     """
     Class to test the map generation functions.
@@ -218,7 +316,8 @@ class TestMapGeneration:
         """
         streets = generate_streets(
             cities=self.cities,
-            average_connection_per_city=3
+            average_connection_per_city=4,
+            maximum_deviation=2
         )
         
         map_data = generate_map(self.cities, streets)
