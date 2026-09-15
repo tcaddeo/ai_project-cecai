@@ -171,6 +171,10 @@ class Map:
         :type street_data: Path
         :return None
         """
+
+        self.cities = []
+        self.streets = {}
+
         skipped_lines = self._load_cities(city_data)
         if skipped_lines:
             print(
