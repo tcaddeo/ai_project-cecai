@@ -9,6 +9,21 @@ from src.utils.haversine_distance import haversine_distance
 from random import uniform
 
 
+def _reachable_cities(streets, start_city):
+    """Return every city reachable from ``start_city`` using DFS."""
+    visited = {start_city}
+    stack = [start_city]
+
+    while stack:
+        city = stack.pop()
+        for neighbor in streets[city]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                stack.append(neighbor)
+
+    return visited
+
+
 class TestCitiesGeneration:
     """
     Class for testing the city generation functions.
@@ -120,6 +135,11 @@ class TestStreetsGeneration:
         assert len(streets) == len(self.cities)
         for city in self.cities:
             assert city in streets
+
+        # A single traversal must reach every city: the graph has one
+        # connected component and contains no isolated groups.
+        reachable = _reachable_cities(streets, self.cities[0])
+        assert reachable == set(self.cities)
         
         # Verify that streets are bidirectional (if A->B exists, B->A should exist)
         for city, connections in streets.items():

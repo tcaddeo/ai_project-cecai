@@ -196,7 +196,25 @@ class BidirectionalBFS(SearchAlgorithm):
         :rtype: list[Node]
         """
         forward_path = self.solution(forward_node)
-        backward_path = list(reversed(self.solution(backward_node)))
+        backward_path = list(
+            reversed(self.solution(backward_node))
+        )
 
-        # Both paths contain the meeting city, so omit its second occurrence.
-        return forward_path + backward_path[1:]
+        cities = (
+                [node.city for node in forward_path]
+                + [node.city for node in backward_path[1:]]
+        )
+
+        result = []
+        parent = None
+
+        for depth, city in enumerate(cities):
+            node = Node(
+                city=city,
+                parent=parent,
+                depth=depth,
+            )
+            result.append(node)
+            parent = node
+
+        return result

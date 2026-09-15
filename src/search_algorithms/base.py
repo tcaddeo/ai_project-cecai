@@ -68,7 +68,7 @@ class SearchAlgorithm(ABC):
 
             if node.city in map.streets: # Node expansion
                 for neighbor_city in map.streets[node.city].keys():
-                    if neighbor_city not in self.explored:
+                    if not self._is_explored(neighbor_city, node):
                         successor = Node(city=neighbor_city, parent=node, depth=node.depth + 1)
                         self._enqueue(successor)  # Only this differs
 
