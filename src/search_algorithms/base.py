@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 from ..map_generation.models import Map, City
+from ..statistic_calculations.search_metrics import SearchMetrics
 
 
 @dataclass
@@ -29,6 +30,10 @@ class SearchAlgorithm(ABC):
     Template Method Pattern: Implements general tree search algorithm.
     Subclasses must implement _add_to_frontier() to define their search strategy.
     """
+    def __init__(self) -> None:
+        """Initialise the metrics associated with the search algorithm."""
+        self.metrics = SearchMetrics()
+
     def solve(self, map: Map, start:City, goal:City) -> list[Node] | None:
         """Solves the search algorithm
         :param map: Map to search
@@ -40,6 +45,7 @@ class SearchAlgorithm(ABC):
         :return: List of Node objects
         :rtype: list[Node] | None
         """
+        self._reset_metrics()
         return self._general_search_tree(map, start, goal)
 
     def _general_search_tree(self, map:Map, start:City, goal:City) -> list[Node] | None:
@@ -53,8 +59,10 @@ class SearchAlgorithm(ABC):
         :return: a list of Node objects
         :rtype: list[Node] | None
         """
-        self.frontier = [Node(city=start)]
+        root = Node(city=start)
+        self.frontier = [root]
         self.explored = set()  # Reset for each search
+        self.metrics.record_generated(root.city)
 
         while self.frontier:
             node = self._remove_first()
@@ -62,15 +70,18 @@ class SearchAlgorithm(ABC):
             if node.city == goal:
                 return self.solution(node)
 
-            self._mark_explored(node.city)
+            if not self._can_expand(node):
+                continue
 
-            # Here metrics will be added (total number of expanded nodes, etc.)
+            self._mark_explored(node.city)
+            self.metrics.record_expanded(node.city)
 
             if node.city in map.streets: # Node expansion
                 for neighbor_city in map.streets[node.city].keys():
                     if not self._is_explored(neighbor_city, node):
                         successor = Node(city=neighbor_city, parent=node, depth=node.depth + 1)
                         self._enqueue(successor)  # Only this differs
+                        self.metrics.record_generated(successor.city)
 
         return None
 
@@ -89,6 +100,24 @@ class SearchAlgorithm(ABC):
         :rtype: Node
         """
         return self.frontier.pop(0)
+
+    def _reset_metrics(self) -> None:
+        """Clear all metrics before starting an independent search."""
+        self.metrics = SearchMetrics()
+
+    def _can_expand(self, node: Node) -> bool:
+        """Return whether the successors of a node may be generated.
+
+        The default search has no depth limit. Depth-limited algorithms can
+        override this hook to stop before generating nodes beyond their
+        current limit.
+
+        :param node: Node selected from the frontier.
+        :type node: Node
+        :return: True when the node can be expanded.
+        :rtype: bool
+        """
+        return True
 
     def _mark_explored(self, city:City) -> None:
         """Default hook for marking a city as explored. Algorithms that use different strategies (ID-DFS) override this method.

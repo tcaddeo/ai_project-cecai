@@ -50,6 +50,8 @@ class BidirectionalBFS(SearchAlgorithm):
         :return: Minimum-depth path if one is found, otherwise None.
         :rtype: list[Node] | None
         """
+        self._reset_metrics()
+
         # Reset the inherited frontier before validating a new search.
         self.frontier = []
 
@@ -57,10 +59,13 @@ class BidirectionalBFS(SearchAlgorithm):
             return None
 
         if start == goal:
+            self.metrics.record_generated(start)
             return [Node(city=start)]
 
         forward_start = Node(city=start)
         backward_start = Node(city=goal)
+        self.metrics.record_generated(forward_start.city)
+        self.metrics.record_generated(backward_start.city)
 
         forward_frontier = [forward_start]
         backward_frontier = [backward_start]
@@ -130,6 +135,7 @@ class BidirectionalBFS(SearchAlgorithm):
 
         for _ in range(level_size):
             node = self._remove_first()
+            self.metrics.record_expanded(node.city)
 
             for neighbor in streets.get(node.city, {}):
                 if neighbor in visited:
@@ -142,6 +148,7 @@ class BidirectionalBFS(SearchAlgorithm):
                 )
                 visited[neighbor] = successor
                 self._enqueue(successor)
+                self.metrics.record_generated(successor.city)
 
                 if neighbor not in opposite_visited:
                     continue
