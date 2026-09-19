@@ -22,8 +22,7 @@ class IterativeDeepeningDFS(SearchAlgorithm):
         :param node: Node to be enqueued
         :type node: Node
         """
-        if node.depth <= self.current_depth_limit:
-            self.frontier.insert(0, node) # The depth limit is checked in the depth_limited_search method
+        self.frontier.insert(0, node)
 
     def solve(self, map:Map, start:City, goal:City) -> list[Node] | None:
         """
@@ -38,12 +37,25 @@ class IterativeDeepeningDFS(SearchAlgorithm):
         :return: Solution path if found, else None
         :rtype: list[Node] | None
         """
+        self._reset_metrics()
+
         for limit in range(0, self.max_depth + 1):
             self.current_depth_limit = limit
-            result = super().solve(map, start, goal)
+            result = self._general_search_tree(map, start, goal)
             if result is not None:
                 return result
         return None
+
+    def _can_expand(self, node: Node) -> bool:
+        """Return whether a node is above the current depth limit.
+
+        :param node: Node selected from the frontier.
+        :type node: Node
+        :return: True when successors can be generated without exceeding the
+            current limit.
+        :rtype: bool
+        """
+        return node.depth < self.current_depth_limit
 
 
     def _is_explored(self, city:City, parent_node:Node | None = None) -> bool:
