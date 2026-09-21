@@ -15,7 +15,7 @@ class Node:
 
     def get_path(self) -> list['Node']:
         """Reconstruct the path from start to this node
-        :return: a list of City objects
+        :return: a list of Node objects
         :rtype: list[Node]
         """
         path = []
@@ -63,6 +63,7 @@ class SearchAlgorithm(ABC):
         self.frontier = [root]
         self.explored = set()  # Reset for each search
         self.metrics.record_generated(root.city)
+        self.metrics.observe_storage(len(self.frontier))
 
         while self.frontier:
             node = self._remove_first()
@@ -82,6 +83,7 @@ class SearchAlgorithm(ABC):
                         successor = Node(city=neighbor_city, parent=node, depth=node.depth + 1)
                         self._enqueue(successor)  # Only this differs
                         self.metrics.record_generated(successor.city)
+                        self.metrics.observe_storage(len(self.frontier))
 
         return None
 

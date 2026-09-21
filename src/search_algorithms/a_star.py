@@ -131,6 +131,7 @@ class AStarSearch(SearchAlgorithm):
         # Initialise the frontier with the starting node.
         self.frontier = [start_node]
         self.metrics.record_generated(start_node.city)
+        self.metrics.observe_storage(len(self.frontier))
 
         # Store the cheapest path cost discovered for each city.
         best_cost: dict[City, float] = {start: 0.0}
@@ -176,6 +177,7 @@ class AStarSearch(SearchAlgorithm):
                 )
                 self._enqueue(successor)
                 self.metrics.record_generated(successor.city)
+                self.metrics.observe_storage(len(self.frontier))
 
         return None
 

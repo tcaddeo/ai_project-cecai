@@ -60,15 +60,17 @@ class BidirectionalBFS(SearchAlgorithm):
 
         if start == goal:
             self.metrics.record_generated(start)
+            self.metrics.observe_storage(1)
             return [Node(city=start)]
 
         forward_start = Node(city=start)
         backward_start = Node(city=goal)
         self.metrics.record_generated(forward_start.city)
         self.metrics.record_generated(backward_start.city)
-
         forward_frontier = [forward_start]
         backward_frontier = [backward_start]
+
+        self.metrics.observe_storage(len(forward_frontier)+len(backward_frontier))
 
         # The dictionaries prevent repeated states and retain the Node needed
         # to reconstruct each partial path when the searches meet.
@@ -87,6 +89,9 @@ class BidirectionalBFS(SearchAlgorithm):
                 visited=forward_visited,
                 opposite_visited=backward_visited,
             )
+
+            self.metrics.observe_storage(len(forward_frontier) + len(backward_frontier))
+
             if forward_meeting is not None:
                 forward_node, backward_node = forward_meeting
                 return self._join_paths(forward_node, backward_node)
@@ -97,6 +102,9 @@ class BidirectionalBFS(SearchAlgorithm):
                 visited=backward_visited,
                 opposite_visited=forward_visited,
             )
+
+            self.metrics.observe_storage(len(forward_frontier) + len(backward_frontier))
+
             if backward_meeting is not None:
                 backward_node, forward_node = backward_meeting
                 return self._join_paths(forward_node, backward_node)
