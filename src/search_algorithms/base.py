@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Optional
+from collections.abc import Iterable
 
 from ..map_generation.models import Map, City
 from ..statistic_calculations.search_metrics import SearchMetrics
@@ -34,6 +35,42 @@ class SearchAlgorithm(ABC):
         """Initialise the metrics associated with the search algorithm."""
         self.metrics = SearchMetrics()
 
+    def _observe_stored_nodes(
+            self,
+            *node_groups: Iterable[Node],
+    ) -> None:
+        """Record the number of distinct search-tree nodes currently retained.
+
+        Nodes reachable through parent references are included because those
+        ancestors must remain in memory to reconstruct the corresponding paths.
+
+        :param node_groups: Collections of nodes currently retained by the search.
+        :type node_groups: Iterable[Node]
+        :return: None
+        :rtype: None
+        """
+        pending = [
+            node
+            for group in node_groups
+            for node in group
+        ]
+        retained_node_ids: set[int] = set()
+
+        while pending:
+            node = pending.pop()
+            node_id = id(node)
+
+            if node_id in retained_node_ids:
+                continue
+
+            retained_node_ids.add(node_id)
+
+            if node.parent is not None:
+                pending.append(node.parent)
+
+        self.metrics.observe_storage(len(retained_node_ids))
+
+
     def solve(self, map: Map, start:City, goal:City) -> list[Node] | None:
         """Solves the search algorithm
         :param map: Map to search
@@ -63,10 +100,11 @@ class SearchAlgorithm(ABC):
         self.frontier = [root]
         self.explored = set()  # Reset for each search
         self.metrics.record_generated(root.city)
-        self.metrics.observe_storage(len(self.frontier))
+        self._observe_stored_nodes(self.frontier)
 
         while self.frontier:
             node = self._remove_first()
+            self._observe_stored_nodes(self.frontier, (node,))
 
             if node.city == goal:
                 return self.solution(node)
@@ -83,7 +121,7 @@ class SearchAlgorithm(ABC):
                         successor = Node(city=neighbor_city, parent=node, depth=node.depth + 1)
                         self._enqueue(successor)  # Only this differs
                         self.metrics.record_generated(successor.city)
-                        self.metrics.observe_storage(len(self.frontier))
+                        self._observe_stored_nodes(self.frontier, (node,))
 
         return None
 
