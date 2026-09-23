@@ -7,7 +7,9 @@ Algorithms executed:
 """
 
 import os
+import random
 from pathlib import Path
+import networkx as nx
 
 from src.map_generation.models import City, Map
 from src.map_visualisation.map_visualisation import visualize_map_graph, visualize_search_process
@@ -26,6 +28,48 @@ def nodes_to_cities(
 
     return [node.city for node in nodes]
 
+
+def build_nx_graph(map_data: Map) -> nx.Graph:
+    """Convert the project map into an unweighted NetworkX graph."""
+    graph = nx.Graph()
+
+    for city in map_data.cities:
+        graph.add_node(city)
+
+    for city, neighbors in map_data.streets.items():
+        for neighbor in neighbors:
+            graph.add_edge(city, neighbor)
+
+    return graph
+
+
+def build_exact_depth_test_set(
+    all_lengths: dict[City, dict[City, int]],
+    target_depth: int,
+    num_tests: int,
+    rng: random.Random,
+) -> list[tuple[City, City]]:
+    """
+    Return random (start, goal) pairs whose true shortest-path distance
+    is exactly target_depth.
+    """
+    if target_depth < 1:
+        raise ValueError("target_depth must be at least 1.")
+    if num_tests < 1:
+        raise ValueError("num_tests must be at least 1.")
+
+    valid_pairs: list[tuple[City, City]] = []
+    for start_city, targets in all_lengths.items():
+        for goal_city, distance in targets.items():
+            if start_city != goal_city and distance == target_depth:
+                valid_pairs.append((start_city, goal_city))
+
+    if not valid_pairs:
+        raise ValueError(
+            f"No city pairs found with exact shortest-path depth {target_depth}."
+        )
+
+    return rng.sample(valid_pairs, min(num_tests, len(valid_pairs)))
 
 # Map Loading
 
@@ -74,7 +118,7 @@ map_output_path = visualize_map_graph(
 
 print(f"\n[+] Map visualisation saved to: {map_output_path.resolve()}")
 
-# ---- SEARCH ALGORITHMS ---- TODO: Refactor the code into functions
+# ---- SEARCH ALGORITHMS ----
 print("\n\n")
 print("[+] Starting Search Algorithms Demonstration")
 print("\n\n")
@@ -83,19 +127,27 @@ print("\n\n")
 a_star_search = AStarSearch()
 a_star_solution = a_star_search.solve(france_map, starting_city, destination_city)
 a_star_path = nodes_to_cities(a_star_solution)
-
 print(f"[*] A* Solution - {starting_city_name} ---> {destination_city_name}")
 if a_star_path is None:
     print("[!] A* did not find a solution.")
 else:
     for idx, city in enumerate(a_star_path):
-        print(f"[{idx}] {city.name}: ({city.latitude}, {city.longitude})")
-print("\n\n")
+        print(f"\t[{idx}] {city.name}: ({city.latitude}, {city.longitude})")
+print()
+print(f"--Metrics--")
+print(f"    Total path cost: {a_star_solution[-1].path_cost}")
+print(f"    Generated nodes: {a_star_search.metrics.generated_nodes}")
+print(f"    Expanded nodes: {a_star_search.metrics.expanded_nodes}")
+print(f"    Maximum stored nodes: {a_star_search.metrics.max_stored_nodes}")
+
+print("\n")
 
 a_star_output_path = visualize_search_process(
     map_data=france_map,
     output_path=VISUALISATION_DIR / "a_star.html",
     path=a_star_path,
+    generated_order=a_star_search.metrics.generated_order,
+    expanded_order=a_star_search.metrics.expanded_order,
     start_city=starting_city,
     goal_city=destination_city,
 )
@@ -117,13 +169,20 @@ if id_dfs_path is None:
     print("[!] ID DFS did not find a solution.")
 else:
     for idx, city in enumerate(id_dfs_path):
-        print(f"[{idx}] {city.name}: ({city.latitude}, {city.longitude})")
-print("\n\n")
+        print(f"\t[{idx}] {city.name}: ({city.latitude}, {city.longitude})")
+print()
+print(f"--Metrics--")
+print(f"    Generated nodes: {id_dfs.metrics.generated_nodes}")
+print(f"    Expanded nodes: {id_dfs.metrics.expanded_nodes}")
+print(f"    Maximum stored nodes: {id_dfs.metrics.max_stored_nodes}")
+print("\n")
 
 id_dfs_output_path = visualize_search_process(
     map_data=france_map,
     output_path=VISUALISATION_DIR / "id_dfs.html",
     path=id_dfs_path,
+    generated_order=id_dfs.metrics.generated_order,
+    expanded_order=id_dfs.metrics.expanded_order,
     start_city=starting_city,
     goal_city=destination_city,
 )
@@ -143,13 +202,20 @@ if bidirectional_bfs_path is None:
     print("[!] BIDIRECTIONAL BFS did not find a solution.")
 else:
     for idx, city in enumerate(bidirectional_bfs_path):
-        print(f"[{idx}] {city.name}: ({city.latitude}, {city.longitude})")
-print("\n\n")
+        print(f"\t[{idx}] {city.name}: ({city.latitude}, {city.longitude})")
+print()
+print(f"--Metrics--")
+print(f"    Generated nodes: {bidirectional_bfs.metrics.generated_nodes}")
+print(f"    Expanded nodes: {bidirectional_bfs.metrics.expanded_nodes}")
+print(f"    Maximum stored nodes: {bidirectional_bfs.metrics.max_stored_nodes}")
+print("\n")
 
 bidirectional_bfs_output_path = visualize_search_process(
     map_data=france_map,
     output_path=VISUALISATION_DIR / "bidirectional_bfs.html",
     path=bidirectional_bfs_path,
+    generated_order=bidirectional_bfs.metrics.generated_order,
+    expanded_order=bidirectional_bfs.metrics.expanded_order,
     start_city=starting_city,
     goal_city=destination_city,
 )
@@ -160,4 +226,108 @@ print(
 )
 print("\n\n")
 
-# Metrics
+
+
+# ==== Metrics ====
+print("[+] Running metrics on random test cases\n")
+
+testing_depths = [3, 5, 7]
+number_of_tests = 30
+benchmark_rng = random.Random(42)
+benchmark_graph = build_nx_graph(france_map)
+all_lengths = dict(
+    nx.all_pairs_shortest_path_length(
+        benchmark_graph,
+        cutoff=max(testing_depths),
+    )
+)
+
+metrics_per_depth = {
+    depth: {"a_star": [], "id_dfs": [], "bi_bfs": [], "pairs": []}
+    for depth in testing_depths
+}
+
+for depth in testing_depths:
+    test_cases = build_exact_depth_test_set(
+        all_lengths,
+        target_depth=depth,
+        num_tests=number_of_tests,
+        rng=benchmark_rng,
+    )
+
+    for start_city, goal_city in test_cases:
+        metrics_per_depth[depth]["pairs"].append(
+            {
+                "start": start_city.name,
+                "goal": goal_city.name,
+                "min_hops": depth,
+            }
+        )
+
+        a_star = AStarSearch()
+        a_star.solve(france_map, start_city, goal_city)
+        metrics_per_depth[depth]["a_star"].append(
+            {
+                "generated": a_star.metrics.generated_nodes,
+                "expanded": a_star.metrics.expanded_nodes,
+                "max_stored": a_star.metrics.max_stored_nodes,
+            }
+        )
+
+        id_dfs_search = IterativeDeepeningDFS(max_depth=len(france_map.cities) - 1)
+        id_dfs_search.solve(france_map, start_city, goal_city)
+        metrics_per_depth[depth]["id_dfs"].append(
+            {
+                "generated": id_dfs_search.metrics.generated_nodes,
+                "expanded": id_dfs_search.metrics.expanded_nodes,
+                "max_stored": id_dfs_search.metrics.max_stored_nodes,
+            }
+        )
+
+        bi_bfs = BidirectionalBFS()
+        bi_bfs.solve(france_map, start_city, goal_city)
+        metrics_per_depth[depth]["bi_bfs"].append(
+            {
+                "generated": bi_bfs.metrics.generated_nodes,
+                "expanded": bi_bfs.metrics.expanded_nodes,
+                "max_stored": bi_bfs.metrics.max_stored_nodes,
+            }
+        )
+
+print("\n[+] Aggregated Metrics by Depth\n")
+print(f"{'Depth':<8} {'Seq':<6} {'Algorithm':<10} {'Avg Generated':<18} {'Avg Expanded':<18} {'Avg Max Stored':<18}")
+print(f"{'':8} {'':6} {'':10} {'(Temporal)':<18} {'':18} {'(Spatial)':<18}")
+print("-" * 100)
+
+for depth in testing_depths:
+    num_sequences = len(metrics_per_depth[depth]["a_star"])
+
+    for algo, name in [("a_star", "A*"), ("id_dfs", "ID-DFS"), ("bi_bfs", "Bi-BFS")]:
+        if metrics_per_depth[depth][algo]:
+            data = metrics_per_depth[depth][algo]
+            avg_gen = sum(m["generated"] for m in data) / len(data)
+            avg_exp = sum(m["expanded"] for m in data) / len(data)
+            avg_stored = sum(m["max_stored"] for m in data) / len(data)
+            depth_str = str(depth) if algo == "a_star" else ""
+            seq_str = str(num_sequences) if algo == "a_star" else ""
+            print(f"{depth_str:<8} {seq_str:<6} {name:<10} {avg_gen:<18.2f} {avg_exp:<18.2f} {avg_stored:<18.2f}")
+    print()
+
+print("\n[+] Test Cases by Depth\n")
+
+for depth in testing_depths:
+    pairs = metrics_per_depth[depth]["pairs"]
+
+    print(f"======= Depth {depth} =======")
+    print(f"{'Seq':<6} {'Start':<24} {'Goal':<28} {'Min Hops':<10}")
+    print("-" * 72)
+
+    for index, pair in enumerate(pairs, start=1):
+        print(
+            f"{index:<6}"
+            f"{pair['start']:<24} "
+            f"{pair['goal']:<28} "
+            f"{pair['min_hops']:<10}"
+        )
+        print()
+    print()

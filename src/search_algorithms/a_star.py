@@ -114,6 +114,7 @@ class AStarSearch(SearchAlgorithm):
         :return: Minimum-cost path if one is found, otherwise None.
         :rtype: list[Node] | None
         """
+        self._reset_metrics()
         self.frontier = []
 
         # A search cannot be performed when either endpoint is outside the map.
@@ -129,6 +130,8 @@ class AStarSearch(SearchAlgorithm):
 
         # Initialise the frontier with the starting node.
         self.frontier = [start_node]
+        self.metrics.record_generated(start_node.city)
+        self._observe_stored_nodes(self.frontier)
 
         # Store the cheapest path cost discovered for each city.
         best_cost: dict[City, float] = {start: 0.0}
@@ -136,6 +139,7 @@ class AStarSearch(SearchAlgorithm):
         while self.frontier:
             # _enqueue keeps the best candidate at index zero.
             node = self._remove_first()
+            self._observe_stored_nodes(self.frontier, (node,))
             if not isinstance(node, AStarNode):  # pragma: no cover
                 raise TypeError("AStarSearch frontier contains an invalid node.")
 
@@ -147,6 +151,8 @@ class AStarSearch(SearchAlgorithm):
             # path to the goal according to the A* evaluation function.
             if node.city == goal:
                 return self.solution(node)
+
+            self.metrics.record_expanded(node.city)
 
             # Expand every outgoing street of the current city.
             for neighbor, road_cost in map.streets.get(node.city, {}).items():
@@ -171,7 +177,8 @@ class AStarSearch(SearchAlgorithm):
                     ),
                 )
                 self._enqueue(successor)
-
+                self.metrics.record_generated(successor.city)
+                self._observe_stored_nodes(self.frontier, (node,))
         return None
 
 
