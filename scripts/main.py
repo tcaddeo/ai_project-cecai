@@ -44,9 +44,10 @@ def build_nx_graph(map_data: Map) -> nx.Graph:
 
 
 def build_exact_depth_test_set(
-    map_data: Map,
+    all_lengths: dict[City, dict[City, int]],
     target_depth: int,
     num_tests: int,
+    rng: random.Random,
 ) -> list[tuple[City, City]]:
     """
     Return random (start, goal) pairs whose true shortest-path distance
@@ -56,9 +57,6 @@ def build_exact_depth_test_set(
         raise ValueError("target_depth must be at least 1.")
     if num_tests < 1:
         raise ValueError("num_tests must be at least 1.")
-
-    graph = build_nx_graph(map_data)
-    all_lengths = dict(nx.all_pairs_shortest_path_length(graph))
 
     valid_pairs: list[tuple[City, City]] = []
     for start_city, targets in all_lengths.items():
@@ -71,7 +69,7 @@ def build_exact_depth_test_set(
             f"No city pairs found with exact shortest-path depth {target_depth}."
         )
 
-    return random.sample(valid_pairs, min(num_tests, len(valid_pairs)))
+    return rng.sample(valid_pairs, min(num_tests, len(valid_pairs)))
 
 # Map Loading
 
@@ -148,6 +146,8 @@ a_star_output_path = visualize_search_process(
     map_data=france_map,
     output_path=VISUALISATION_DIR / "a_star.html",
     path=a_star_path,
+    generated_order=a_star_search.metrics.generated_order,
+    expanded_order=a_star_search.metrics.expanded_order,
     start_city=starting_city,
     goal_city=destination_city,
 )
@@ -181,6 +181,8 @@ id_dfs_output_path = visualize_search_process(
     map_data=france_map,
     output_path=VISUALISATION_DIR / "id_dfs.html",
     path=id_dfs_path,
+    generated_order=id_dfs.metrics.generated_order,
+    expanded_order=id_dfs.metrics.expanded_order,
     start_city=starting_city,
     goal_city=destination_city,
 )
@@ -212,6 +214,8 @@ bidirectional_bfs_output_path = visualize_search_process(
     map_data=france_map,
     output_path=VISUALISATION_DIR / "bidirectional_bfs.html",
     path=bidirectional_bfs_path,
+    generated_order=bidirectional_bfs.metrics.generated_order,
+    expanded_order=bidirectional_bfs.metrics.expanded_order,
     start_city=starting_city,
     goal_city=destination_city,
 )
@@ -229,7 +233,14 @@ print("[+] Running metrics on random test cases\n")
 
 testing_depths = [3, 5, 7]
 number_of_tests = 30
+benchmark_rng = random.Random(42)
 benchmark_graph = build_nx_graph(france_map)
+all_lengths = dict(
+    nx.all_pairs_shortest_path_length(
+        benchmark_graph,
+        cutoff=max(testing_depths),
+    )
+)
 
 metrics_per_depth = {
     depth: {"a_star": [], "id_dfs": [], "bi_bfs": [], "pairs": []}
@@ -238,13 +249,13 @@ metrics_per_depth = {
 
 for depth in testing_depths:
     test_cases = build_exact_depth_test_set(
-        france_map,
+        all_lengths,
         target_depth=depth,
         num_tests=number_of_tests,
+        rng=benchmark_rng,
     )
 
     for start_city, goal_city in test_cases:
-        route = nx.shortest_path(benchmark_graph, start_city, goal_city)
         metrics_per_depth[depth]["pairs"].append(
             {
                 "start": start_city.name,
