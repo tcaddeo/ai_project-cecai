@@ -33,8 +33,44 @@ pip install -r requirements.txt
 ```
 
 ### Run the project
-To run the project, execute the following command in the terminal:
+The repository already contains the generated France map under `data/FR/map`, so the project can be executed directly:
 ```bash
-python main.py
+python -m scripts.main
+```
+
+The program runs A*, Iterative-Deepening DFS and Bidirectional BFS, generates the search visualisations and compares their time and space metrics.
+
+The generated HTML visualisations are saved under:
+
+```text
+scripts/visualisations/
+```
+
+### Regenerate the France map (optional)
+
+This step is not required because the repository already includes the generated map.
+
+To generate a new map, create a `.env` file in the project root containing a valid GeoNames username:
+
+```text
+GEONAMES_USERNAME=your_geonames_username
+```
+
+Then run:
+
+```bash
+python -m scripts.generate_map_france
+```
+
+This command requires an Internet connection and access to the GeoNames API. It downloads the city data and overwrites the generated map files under `data/FR/map`.
+
+Since street generation is random, the newly generated map may differ from the map included in the repository.
+
+### Run the tests
+
+Execute the complete test suite with:
+
+```bash
+pytest
 ```
 
