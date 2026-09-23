@@ -11,3 +11,4 @@ dependencies:
   - pip:
     - dotenv==0.9.9
     - folium==0.20.0
+    - networkx==3.6.1
