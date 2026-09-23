@@ -9,6 +9,7 @@ Algorithms executed:
 import os
 import random
 from pathlib import Path
+import networkx as nx
 
 from src.map_generation.models import City, Map
 from src.map_visualisation.map_visualisation import visualize_map_graph, visualize_search_process
@@ -28,30 +29,49 @@ def nodes_to_cities(
     return [node.city for node in nodes]
 
 
-def generate_random_test_case(map_data: Map, depth: int, max_attempts: int = 10) -> tuple[City, City] | None:
-    """Generate random (start, destination) pair by walking depth steps through streets without revisiting cities."""
-    if depth < 1 or not map_data.cities:
-        return None
+def build_nx_graph(map_data: Map) -> nx.Graph:
+    """Convert the project map into an unweighted NetworkX graph."""
+    graph = nx.Graph()
 
-    for _ in range(max_attempts):
-        current = random.choice(map_data.cities)
-        start = current
-        visited = {start}
+    for city in map_data.cities:
+        graph.add_node(city)
 
-        for _ in range(depth):
-            if current not in map_data.streets or not map_data.streets[current]:
-                break
-            neighbors = [city for city in map_data.streets[current].keys() if city not in visited]
-            if not neighbors:
-                break
-            current = random.choice(neighbors)
-            visited.add(current)
+    for city, neighbors in map_data.streets.items():
+        for neighbor in neighbors:
+            graph.add_edge(city, neighbor)
 
-        if len(visited) > 1 and start != current:  # Valid test case with at least depth steps
-            return (start, current)
+    return graph
 
-    return None
 
+def build_exact_depth_test_set(
+    map_data: Map,
+    target_depth: int,
+    num_tests: int,
+) -> list[tuple[City, City]]:
+    """
+    Return random (start, goal) pairs whose true shortest-path distance
+    is exactly target_depth.
+    """
+    if target_depth < 1:
+        raise ValueError("target_depth must be at least 1.")
+    if num_tests < 1:
+        raise ValueError("num_tests must be at least 1.")
+
+    graph = build_nx_graph(map_data)
+    all_lengths = dict(nx.all_pairs_shortest_path_length(graph))
+
+    valid_pairs: list[tuple[City, City]] = []
+    for start_city, targets in all_lengths.items():
+        for goal_city, distance in targets.items():
+            if start_city != goal_city and distance == target_depth:
+                valid_pairs.append((start_city, goal_city))
+
+    if not valid_pairs:
+        raise ValueError(
+            f"No city pairs found with exact shortest-path depth {target_depth}."
+        )
+
+    return random.sample(valid_pairs, min(num_tests, len(valid_pairs)))
 
 # Map Loading
 
@@ -202,33 +222,66 @@ print(
 )
 print("\n\n")
 
-# Metrics
+
+
+# ==== Metrics ====
 print("[+] Running metrics on random test cases\n")
 
 testing_depths = [3, 5, 7]
-number_of_tests = 5
-metrics_per_depth = {depth: {"a_star": [], "id_dfs": [], "bi_bfs": [], "pairs": []} for depth in testing_depths}
+number_of_tests = 30
+benchmark_graph = build_nx_graph(france_map)
 
-for test_num in range(number_of_tests):
-    for depth in testing_depths:
-        test_case = generate_random_test_case(france_map, depth)
-        if test_case is None:
-            continue
+metrics_per_depth = {
+    depth: {"a_star": [], "id_dfs": [], "bi_bfs": [], "pairs": []}
+    for depth in testing_depths
+}
 
-        start_city, goal_city = test_case
-        metrics_per_depth[depth]["pairs"].append((start_city.name, goal_city.name))
+for depth in testing_depths:
+    test_cases = build_exact_depth_test_set(
+        france_map,
+        target_depth=depth,
+        num_tests=number_of_tests,
+    )
+
+    for start_city, goal_city in test_cases:
+        route = nx.shortest_path(benchmark_graph, start_city, goal_city)
+        metrics_per_depth[depth]["pairs"].append(
+            {
+                "start": start_city.name,
+                "goal": goal_city.name,
+                "min_hops": depth,
+            }
+        )
 
         a_star = AStarSearch()
         a_star.solve(france_map, start_city, goal_city)
-        metrics_per_depth[depth]["a_star"].append({"generated": a_star.metrics.generated_nodes, "expanded": a_star.metrics.expanded_nodes, "max_stored": a_star.metrics.max_stored_nodes})
+        metrics_per_depth[depth]["a_star"].append(
+            {
+                "generated": a_star.metrics.generated_nodes,
+                "expanded": a_star.metrics.expanded_nodes,
+                "max_stored": a_star.metrics.max_stored_nodes,
+            }
+        )
 
-        id_dfs_search = IterativeDeepeningDFS(max_depth=len(france_map.cities)-1)
+        id_dfs_search = IterativeDeepeningDFS(max_depth=len(france_map.cities) - 1)
         id_dfs_search.solve(france_map, start_city, goal_city)
-        metrics_per_depth[depth]["id_dfs"].append({"generated": id_dfs_search.metrics.generated_nodes, "expanded": id_dfs_search.metrics.expanded_nodes, "max_stored": id_dfs_search.metrics.max_stored_nodes})
+        metrics_per_depth[depth]["id_dfs"].append(
+            {
+                "generated": id_dfs_search.metrics.generated_nodes,
+                "expanded": id_dfs_search.metrics.expanded_nodes,
+                "max_stored": id_dfs_search.metrics.max_stored_nodes,
+            }
+        )
 
         bi_bfs = BidirectionalBFS()
         bi_bfs.solve(france_map, start_city, goal_city)
-        metrics_per_depth[depth]["bi_bfs"].append({"generated": bi_bfs.metrics.generated_nodes, "expanded": bi_bfs.metrics.expanded_nodes, "max_stored": bi_bfs.metrics.max_stored_nodes})
+        metrics_per_depth[depth]["bi_bfs"].append(
+            {
+                "generated": bi_bfs.metrics.generated_nodes,
+                "expanded": bi_bfs.metrics.expanded_nodes,
+                "max_stored": bi_bfs.metrics.max_stored_nodes,
+            }
+        )
 
 print("\n[+] Aggregated Metrics by Depth\n")
 print(f"{'Depth':<8} {'Seq':<6} {'Algorithm':<10} {'Avg Generated':<18} {'Avg Expanded':<18} {'Avg Max Stored':<18}")
@@ -249,6 +302,21 @@ for depth in testing_depths:
             print(f"{depth_str:<8} {seq_str:<6} {name:<10} {avg_gen:<18.2f} {avg_exp:<18.2f} {avg_stored:<18.2f}")
     print()
 
-print("\nTest cases per depth:")
+print("\n[+] Test Cases by Depth\n")
+
 for depth in testing_depths:
-    print(f"  Depth {depth}: {', '.join([f'{s} -> {g}' for s, g in metrics_per_depth[depth]['pairs']])}")
+    pairs = metrics_per_depth[depth]["pairs"]
+
+    print(f"======= Depth {depth} =======")
+    print(f"{'Seq':<6} {'Start':<24} {'Goal':<28} {'Min Hops':<10}")
+    print("-" * 72)
+
+    for index, pair in enumerate(pairs, start=1):
+        print(
+            f"{index:<6}"
+            f"{pair['start']:<24} "
+            f"{pair['goal']:<28} "
+            f"{pair['min_hops']:<10}"
+        )
+        print()
+    print()
