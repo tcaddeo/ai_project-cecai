@@ -46,6 +46,34 @@ The generated HTML visualisations are saved under:
 scripts/visualisations/
 ```
 
+### View the generated visualisations
+
+The generated HTML files should be opened through a local web server.
+
+From the project root, run:
+
+```bash
+python -m http.server 8000 --directory scripts/visualisations
+```
+
+Then open one of the following URLs in a browser:
+
+```text
+http://localhost:8000/france_map.html
+http://localhost:8000/a_star.html
+http://localhost:8000/id_dfs.html
+http://localhost:8000/bidirectional_bfs.html
+```
+
+
+### Run the tests
+
+Execute the complete test suite with:
+
+```bash
+pytest
+```
+
 ### Regenerate the France map (optional)
 
 This step is not required because the repository already includes the generated map.
@@ -65,12 +93,4 @@ python -m scripts.generate_map_france
 This command requires an Internet connection and access to the GeoNames API. It downloads the city data and overwrites the generated map files under `data/FR/map`.
 
 Since street generation is random, the newly generated map may differ from the map included in the repository.
-
-### Run the tests
-
-Execute the complete test suite with:
-
-```bash
-pytest
-```
 
