@@ -231,7 +231,7 @@ print("\n\n")
 # ==== Metrics ====
 print("[+] Running metrics on random test cases\n")
 
-testing_depths = [3, 5, 7]
+testing_depths = [3, 5, 7, 9, 11]
 number_of_tests = 30
 benchmark_rng = random.Random(42)
 benchmark_graph = build_nx_graph(france_map)
