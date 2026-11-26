@@ -211,3 +211,5 @@ __marimo__/
 
 # DATA
 /scripts/visualisations/
+/data/benchmark/
+/data/benchmark_reports/

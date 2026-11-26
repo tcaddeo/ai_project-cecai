@@ -17,6 +17,9 @@ from src.search_algorithms.base import Node
 from src.search_algorithms.id_dfs import IterativeDeepeningDFS
 from src.search_algorithms.bidirectional_bfs import BidirectionalBFS
 from src.search_algorithms.a_star import AStarSearch
+from src.statistic_calculations.tree_benchmark import run_tree_benchmark, print_tree_benchmark
+from src.statistic_calculations.benchmark_report import save_benchmark_report
+from scripts import generate_benchmark_map as tree_generator
 
 
 def nodes_to_cities(
@@ -232,8 +235,10 @@ print("\n\n")
 print("[+] Running metrics on random test cases\n")
 
 testing_depths = [3, 5, 7, 9, 11]
-number_of_tests = 30
-benchmark_rng = random.Random(42)
+number_of_tests = 50
+benchmark_seed = 42
+report_dir = Path(BASE_DIR) / "data" / "benchmark_reports"
+benchmark_rng = random.Random(benchmark_seed)
 benchmark_graph = build_nx_graph(france_map)
 all_lengths = dict(
     nx.all_pairs_shortest_path_length(
@@ -260,12 +265,15 @@ for depth in testing_depths:
             {
                 "start": start_city.name,
                 "goal": goal_city.name,
+                "start_index": start_city.index,
+                "goal_index": goal_city.index,
                 "min_hops": depth,
             }
         )
 
         a_star = AStarSearch()
-        a_star.solve(france_map, start_city, goal_city)
+        if a_star.solve(france_map, start_city, goal_city) is None:
+            raise RuntimeError(f"A* failed for {start_city.name} -> {goal_city.name}.")
         metrics_per_depth[depth]["a_star"].append(
             {
                 "generated": a_star.metrics.generated_nodes,
@@ -275,7 +283,8 @@ for depth in testing_depths:
         )
 
         id_dfs_search = IterativeDeepeningDFS(max_depth=len(france_map.cities) - 1)
-        id_dfs_search.solve(france_map, start_city, goal_city)
+        if id_dfs_search.solve(france_map, start_city, goal_city) is None:
+            raise RuntimeError(f"ID-DFS failed for {start_city.name} -> {goal_city.name}.")
         metrics_per_depth[depth]["id_dfs"].append(
             {
                 "generated": id_dfs_search.metrics.generated_nodes,
@@ -285,7 +294,8 @@ for depth in testing_depths:
         )
 
         bi_bfs = BidirectionalBFS()
-        bi_bfs.solve(france_map, start_city, goal_city)
+        if bi_bfs.solve(france_map, start_city, goal_city) is None:
+            raise RuntimeError(f"Bi-BFS failed for {start_city.name} -> {goal_city.name}.")
         metrics_per_depth[depth]["bi_bfs"].append(
             {
                 "generated": bi_bfs.metrics.generated_nodes,
@@ -331,3 +341,63 @@ for depth in testing_depths:
         )
         print()
     print()
+
+
+france_report = save_benchmark_report(
+    metrics_per_depth,
+    {
+        "map": "france",
+        "map_directory": str(MAP_DIR.resolve()),
+        "cities_sha256": tree_generator.file_hash(city_file),
+        "streets_sha256": tree_generator.file_hash(streets_file),
+        "testing_depths": testing_depths,
+        "requested_tests_per_depth": number_of_tests,
+        "random_seed": benchmark_seed,
+        "depth_definition": "minimum hop distance",
+    },
+    report_dir,
+)
+print(f"[+] France benchmark reports saved to: {france_report.resolve()} and {france_report.with_suffix('.txt').resolve()}")
+
+# ==== Synthetic tree metrics ====
+if max(testing_depths) > tree_generator.DEPTH:
+    raise ValueError(
+        "Tree benchmark depth is too small for testing_depths. Increase DEPTH in "
+        "scripts/generate_benchmark_map.py or reduce testing_depths in scripts/main.py."
+    )
+
+tree_folder, tree_reused = tree_generator.generate_benchmark_map(
+    tree_generator.BRANCHING_FACTOR,
+    tree_generator.DEPTH,
+    tree_generator.DEFAULT_OUTPUT_DIR,
+    tree_generator.DEFAULT_MAX_NODES,
+)
+print(f"[+] {'Reusing' if tree_reused else 'Generated'} tree benchmark map: {tree_folder}")
+tree_map = Map([], {})
+tree_map.load_map(tree_folder / "cities.txt", tree_folder / "streets.json")
+tree_results = run_tree_benchmark(
+    tree_map,
+    tree_generator.BRANCHING_FACTOR,
+    tree_generator.DEPTH,
+    testing_depths,
+    number_of_tests,
+    random.Random(benchmark_seed),
+)
+print_tree_benchmark(tree_results)
+tree_report = save_benchmark_report(
+    tree_results,
+    {
+        "map": "tree",
+        "map_directory": str(tree_folder.resolve()),
+        "cities_sha256": tree_generator.file_hash(tree_folder / "cities.txt"),
+        "streets_sha256": tree_generator.file_hash(tree_folder / "streets.json"),
+        "branching_factor": tree_generator.BRANCHING_FACTOR,
+        "tree_depth": tree_generator.DEPTH,
+        "testing_depths": testing_depths,
+        "requested_tests_per_depth": number_of_tests,
+        "random_seed": benchmark_seed,
+        "depth_definition": "root-to-goal hop distance",
+    },
+    report_dir,
+)
+print(f"[+] Tree benchmark reports saved to: {tree_report.resolve()} and {tree_report.with_suffix('.txt').resolve()}")
